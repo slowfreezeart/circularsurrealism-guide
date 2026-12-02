@@ -132,4 +132,4 @@ The full method, with every module of the real build, 18 reusable prompts, and t
 
 {{FOUNDING_PRICE_LINE}}
 
-*Built with Grok. The case-study site was built with Grok Build by xAI. This article and the guides are independent and are not made, endorsed or sponsored by xAI.*
+*Written with Grok. The case-study site was built with Grok Build by SpaceXSI. This article and the guides are independent and are not made, endorsed or sponsored by SpaceXSI.*

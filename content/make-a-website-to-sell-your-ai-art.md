@@ -131,4 +131,4 @@ The catalog, collection pages and shop, the live marks and the optional Web3 roo
 
 {{FOUNDING_PRICE_LINE}}
 
-*Built with Grok. The case-study site was built with Grok Build by xAI. This article and the guides are independent and are not made, endorsed or sponsored by xAI.*
+*Written with Grok. The case-study site was built with Grok Build by SpaceXSI. This article and the guides are independent and are not made, endorsed or sponsored by SpaceXSI.*

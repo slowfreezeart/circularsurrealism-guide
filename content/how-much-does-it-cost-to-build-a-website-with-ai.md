@@ -111,4 +111,4 @@ The whole build, and the habits that keep the credit bill down, are written up i
 
 {{FOUNDING_PRICE_LINE}}
 
-*Built with Grok. The case-study site was built with Grok Build by SpaceXSI. This article and the guides are independent and are not made, endorsed or sponsored by SpaceXSI. Grok Build's cost figures above are its estimates, not quotes.*
+*Written with Grok. The case-study site was built with Grok Build by SpaceXSI. This article and the guides are independent and are not made, endorsed or sponsored by SpaceXSI. Grok Build's cost figures above are its estimates, not quotes.*

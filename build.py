@@ -324,7 +324,7 @@ AUTHOR_BOX = f"""<aside class="author-box" aria-label="About the author">
 
 
 FOOT = f"""<footer class="site-footer"><div class="wrap">
-<p class="credit"><strong>Built with Grok.</strong> The case-study site, <a href="{cfg['art_site_url']}" rel="noopener">circularsurrealism.com</a>, was built with Grok Build by xAI. These articles and the guides are independent and are not made, endorsed or sponsored by xAI.</p>
+<p class="credit"><strong>Written with Grok.</strong> The case-study site, <a href="{cfg['art_site_url']}" rel="noopener">circularsurrealism.com</a>, was built with Grok Build by SpaceXSI. These articles and the guides are independent and are not made, endorsed or sponsored by SpaceXSI.</p>
 <p class="small">&copy; Slowfreeze Builds · by Slowfreeze, creator of <a href="{cfg['art_site_url']}" rel="noopener">Circular Surrealism</a></p>
 </div></footer>
 <a class="tier-float" href="#guides" hidden>Guides from $19</a>
