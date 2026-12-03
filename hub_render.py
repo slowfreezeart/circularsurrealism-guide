@@ -142,9 +142,10 @@ def document(page, title, desc, canonical, og_img, og_type, extra, main, shell):
 <div class="progress" id="progress"></div>
 <div class="bar wrap">
 <a class="brand" href="/">{MARK}<span class="wordmark">Slowfreeze Builds</span></a>
-<nav class="nav" aria-label="Primary"><a href="/">Articles</a><a href="{e(shell["art"])}" rel="noopener">The site</a></nav>
 <div class="nav-tools">
 <p class="visit-counter" id="visit-counter" aria-hidden="true" aria-live="polite"><span class="vc-count"></span> <span class="vc-label"></span></p>
+<div class="nav-pop" id="nav-pop">
+<nav class="nav" aria-label="Primary"><a href="/">Articles</a><a href="{e(shell["art"])}" rel="noopener">The site</a></nav>
 <div class="themes" role="group" aria-label="Theme">
 <button type="button" data-theme-set="lagoon" aria-pressed="false">Lagoon</button>
 <button type="button" data-theme-set="aureole" aria-pressed="false">Aureole</button>
@@ -152,6 +153,8 @@ def document(page, title, desc, canonical, og_img, og_type, extra, main, shell):
 </div>
 <button type="button" class="icon-btn" id="search-open">Search</button>
 <button type="button" class="icon-btn" id="sound-toggle" aria-pressed="false">Sound off</button>
+</div>
+<button type="button" class="icon-btn nav-menu" id="nav-menu" aria-expanded="false" aria-controls="nav-pop">Menu</button>
 </div>
 </div>
 <div class="bar-hair" data-park aria-hidden="true"></div>
@@ -163,7 +166,10 @@ def document(page, title, desc, canonical, og_img, og_type, extra, main, shell):
 <a class="tier-float" href="#guides" hidden>Guides from $19</a>
 <button type="button" class="to-top" id="to-top" aria-label="Back to top">{MARK}</button>
 <dialog class="search-dialog" id="search-dialog" aria-label="Search articles">
+<div class="search-head">
 <form role="search"><input id="search-input" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
+<button type="button" class="icon-btn" id="search-close">Close</button>
+</div>
 <p class="search-empty" id="search-empty" hidden>No matches</p>
 <ul class="search-results" id="search-results"></ul>
 </dialog>

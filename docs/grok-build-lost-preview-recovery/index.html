@@ -106,14 +106,34 @@ html.is-lite .site-header { backdrop-filter: none; background: var(--bg); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; min-height: 44px; }
 .mark { width: 28px; height: 28px; color: var(--accent); }
 .wordmark { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -0.04em; }
-.nav { display: flex; gap: 16px; }
+.nav { display: flex; gap: 16px; order: 1; }
 .nav a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.nav a:hover { color: var(--fg); }
-.nav-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
-.visit-counter { display: inline-flex; gap: 6px; align-items: baseline; margin: 0; min-width: 8.5ch; visibility: hidden; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.nav a:hover, .nav a:focus-visible { color: var(--fg); }
+.nav-tools { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin-left: auto; flex: 1; min-width: 0; }
+.nav-pop { display: contents; }
+.nav-menu { display: none; order: 6; }
+.visit-counter { display: inline-flex; gap: 6px; align-items: baseline; margin: 0 0 0 auto; order: 2; min-width: 8.5ch; visibility: hidden; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .visit-counter.is-on { visibility: visible; }
 .vc-count { color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
-.themes { display: flex; gap: 4px; }
+.themes { display: flex; gap: 4px; order: 3; }
+#search-open { order: 4; }
+#sound-toggle { order: 5; }
+.dek a, figcaption a, .film-links a:not(.film-link), #lb-site, .site-footer a { color: var(--accent); text-underline-offset: 3px; }
+.dek a:hover, .dek a:focus-visible, figcaption a:hover, figcaption a:focus-visible,
+.film-links a:not(.film-link):hover, .film-links a:not(.film-link):focus-visible,
+#lb-site:hover, #lb-site:focus-visible, .site-footer a:hover, .site-footer a:focus-visible { color: var(--fg); }
+@media (max-width: 1100px) {
+  .bar, .site-header.is-slim .bar { flex-wrap: nowrap; height: 60px; min-height: 60px; max-height: 60px; padding-top: 0; padding-bottom: 0; }
+  .brand { min-width: 0; gap: 8px; }
+  .mark { width: 22px; height: 22px; flex: none; }
+  .wordmark { font-size: 15px; white-space: nowrap; }
+  .nav-menu { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; }
+  .nav-pop { display: none; position: absolute; z-index: 45; left: 0; right: 0; top: 100%; order: 0; padding: 8px 16px 16px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); }
+  .site-header.is-menu .nav-pop { display: flex; flex-direction: column; gap: 8px; }
+  .site-header.is-menu .nav { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-header.is-menu .themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .site-header.is-menu .themes button, .site-header.is-menu #search-open, .site-header.is-menu #sound-toggle { width: 100%; min-height: 44px; }
+}
 .themes button, .icon-btn, .film-toggle, .copy, .copy-link, .lb-close, .to-top {
   min-height: 44px; border: 1px solid var(--border); background: transparent; color: var(--fg);
   border-radius: var(--radius-sm); padding: 0 12px; cursor: pointer;
@@ -160,8 +180,8 @@ html.is-still .kinetic span { animation: none; }
 .hero-note { color: var(--muted); }
 @view-transition { navigation: auto; }
 ::view-transition-old(guide-cover), ::view-transition-new(guide-cover) { animation-duration: 0.45s; animation-timing-function: var(--ease); }</style>
-<link rel="preload" href="/assets/f/style.ca15a92a36.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="/assets/f/style.ca15a92a36.css"></noscript>
+<link rel="preload" href="/assets/f/style.75e47612cd.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/f/style.75e47612cd.css"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://guide.circularsurrealism.com/grok-build-lost-preview-recovery/#article", "headline": "Grok Build preview lost or not loading? How to recover your work without starting over", "description": "Grok Build preview gone or stuck loading? The real recovery from a 400+ prompt build: restore from the live site, compare page by page, then back up.", "mainEntityOfPage": "https://guide.circularsurrealism.com/grok-build-lost-preview-recovery/", "author": {"@type": "Person", "@id": "https://circularsurrealism.com/#slowfreeze", "name": "Slowfreeze", "url": "https://circularsurrealism.com/about", "sameAs": ["https://x.com/Slowfreeze98", "https://www.transient.xyz/@slowfreeze", "https://opensea.io/Slowfreeze"]}, "publisher": {"@type": "Organization", "@id": "https://guide.circularsurrealism.com/#org", "name": "Slowfreeze Builds", "logo": {"@type": "ImageObject", "url": "https://guide.circularsurrealism.com/circular-surrealism-icon.png"}}, "isPartOf": {"@id": "https://guide.circularsurrealism.com/#website"}, "about": {"@id": "https://circularsurrealism.com/#website"}, "image": "https://guide.circularsurrealism.com/assets/og/grok-build-lost-preview-recovery.jpg", "datePublished": "2026-10-26T01:48:06-05:00", "dateModified": "2026-10-27T09:54:51-05:00"}</script>
 <script>/* Runs in the head, before first paint. Picks the theme, hero, and films.
    The hero image is always a local still so a minted video can never be LCP. */
@@ -442,9 +462,10 @@ html.is-still .kinetic span { animation: none; }
 <div class="progress" id="progress"></div>
 <div class="bar wrap">
 <a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14.25" stroke="currentColor" stroke-width="0.75"></circle><circle cx="16" cy="16" r="9.5" stroke="currentColor" stroke-width="0.75" opacity="0.7"></circle><circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="0.9"></circle><circle cx="16" cy="16" r="1.4" fill="currentColor"></circle></svg><span class="wordmark">Slowfreeze Builds</span></a>
-<nav class="nav" aria-label="Primary"><a href="/">Articles</a><a href="https://circularsurrealism.com" rel="noopener">The site</a></nav>
 <div class="nav-tools">
 <p class="visit-counter" id="visit-counter" aria-hidden="true" aria-live="polite"><span class="vc-count"></span> <span class="vc-label"></span></p>
+<div class="nav-pop" id="nav-pop">
+<nav class="nav" aria-label="Primary"><a href="/">Articles</a><a href="https://circularsurrealism.com" rel="noopener">The site</a></nav>
 <div class="themes" role="group" aria-label="Theme">
 <button type="button" data-theme-set="lagoon" aria-pressed="false">Lagoon</button>
 <button type="button" data-theme-set="aureole" aria-pressed="false">Aureole</button>
@@ -452,6 +473,8 @@ html.is-still .kinetic span { animation: none; }
 </div>
 <button type="button" class="icon-btn" id="search-open">Search</button>
 <button type="button" class="icon-btn" id="sound-toggle" aria-pressed="false">Sound off</button>
+</div>
+<button type="button" class="icon-btn nav-menu" id="nav-menu" aria-expanded="false" aria-controls="nav-pop">Menu</button>
 </div>
 </div>
 <div class="bar-hair" data-park aria-hidden="true"></div>
@@ -567,7 +590,10 @@ html.is-still .kinetic span { animation: none; }
 <a class="tier-float" href="#guides" hidden>Guides from $19</a>
 <button type="button" class="to-top" id="to-top" aria-label="Back to top"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14.25" stroke="currentColor" stroke-width="0.75"></circle><circle cx="16" cy="16" r="9.5" stroke="currentColor" stroke-width="0.75" opacity="0.7"></circle><circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="0.9"></circle><circle cx="16" cy="16" r="1.4" fill="currentColor"></circle></svg></button>
 <dialog class="search-dialog" id="search-dialog" aria-label="Search articles">
+<div class="search-head">
 <form role="search"><input id="search-input" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
+<button type="button" class="icon-btn" id="search-close">Close</button>
+</div>
 <p class="search-empty" id="search-empty" hidden>No matches</p>
 <ul class="search-results" id="search-results"></ul>
 </dialog>
@@ -578,6 +604,6 @@ html.is-still .kinetic span { animation: none; }
 <a id="lb-site" href="https://circularsurrealism.com">On the site</a>
 </dialog>
 <div class="toast" id="toast" role="status" hidden>Link copied</div>
-<script>window.__ASSETS={"motion":"/assets/f/motion.c5c0ac8d29.js","film":"/assets/f/film.d7e80c2dd5.js","search":"/assets/f/search.2f03f03b6f.js","sound":"/assets/f/sound.39875b8a13.js","loupe":"/assets/f/loupe.7a7ae475ef.js","index":"/assets/f/search.5f34076de2.json"};</script>
-<script type="module" src="/assets/f/main.494b9ff7ee.js"></script>
+<script>window.__ASSETS={"motion":"/assets/f/motion.c5c0ac8d29.js","film":"/assets/f/film.d7e80c2dd5.js","search":"/assets/f/search.6c38ab587b.js","sound":"/assets/f/sound.39875b8a13.js","loupe":"/assets/f/loupe.7a7ae475ef.js","index":"/assets/f/search.5f34076de2.json"};</script>
+<script type="module" src="/assets/f/main.15707aa4ce.js"></script>
 </body></html>

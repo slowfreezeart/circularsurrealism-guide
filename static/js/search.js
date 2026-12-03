@@ -19,6 +19,11 @@ export function open() {
     form.dataset.bound = "1";
     form.addEventListener("submit", function (e) { e.preventDefault(); });
   }
+  var closeBtn = document.getElementById("search-close");
+  if (closeBtn && !closeBtn.dataset.bound) {
+    closeBtn.dataset.bound = "1";
+    closeBtn.addEventListener("click", function () { dialog.close(); });
+  }
   if (!dialog.open) dialog.showModal();
   input.focus();
   load().then(function (items) { paint(items, input.value, list, empty); });

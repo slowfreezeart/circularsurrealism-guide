@@ -13,6 +13,24 @@ document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
 });
 
 var header = document.querySelector(".site-header");
+var menuBtn = document.getElementById("nav-menu");
+function setMenu(open) {
+  if (!header || !menuBtn) return;
+  header.classList.toggle("is-menu", open);
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  menuBtn.textContent = open ? "Close" : "Menu";
+}
+if (menuBtn && header) {
+  menuBtn.addEventListener("click", function () { setMenu(!header.classList.contains("is-menu")); });
+  document.addEventListener("click", function (e) {
+    if (!header.classList.contains("is-menu")) return;
+    if (header.contains(e.target)) return;
+    setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && header.classList.contains("is-menu")) setMenu(false);
+  });
+}
 function onScrollFlag() {
   if (header) header.classList.toggle("is-slim", window.scrollY > 24);
   var top = document.getElementById("to-top");
@@ -184,6 +202,7 @@ if (matchMedia("(pointer: fine)").matches && !lite) {
 
 var searchLoaded = null;
 document.getElementById("search-open").addEventListener("click", function () {
+  setMenu(false);
   if (!searchLoaded) searchLoaded = import(A.search);
   searchLoaded.then(function (m) { m.open(); });
 });
