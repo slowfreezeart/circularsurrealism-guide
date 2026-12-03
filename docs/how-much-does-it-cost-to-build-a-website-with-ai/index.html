@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="article" data-end="film">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,28 +23,473 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/circular-surrealism-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600&display=swap">
-<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/assets/f/syne.68b623f0e4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/f/outfit.6c18d579fd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/img/timeline-8-weeks-480.5d3745ae40.avif 480w, /assets/img/timeline-8-weeks-800.e85b1ac8fd.avif 800w, /assets/img/timeline-8-weeks-1200.a36e3b50b0.avif 1200w, /assets/img/timeline-8-weeks-1600.5c25c1f9ce.avif 1600w, /assets/img/timeline-8-weeks-2552.e8cc60cc68.avif 2552w" imagesizes="(max-width: 820px) 100vw, 820px" fetchpriority="high">
+<style>@font-face { font-family: Syne; src: url("/assets/f/syne.68b623f0e4.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Syne Fallback"; src: local("Arial"); size-adjust: 96%; ascent-override: 92%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: Outfit; src: url("/assets/f/outfit.6c18d579fd.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Outfit Fallback"; src: local("Arial"); size-adjust: 100%; ascent-override: 95%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/f/plex400.7ced534207.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/f/plex500.6e61834433.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+:root {
+  --bg: #0c0a06;
+  --bg-elevated: #16120a;
+  --bg-subtle: #211a10;
+  --fg: #f7edd4;
+  --muted: #d4bc82;
+  --subtle: #9a8254;
+  --accent: #e8c56a;
+  --accent-fg: #1a1408;
+  --cyan: #67e8f9;
+  --violet: #c4b5fd;
+  --ring: #f5e6b8;
+  --border: color-mix(in oklab, var(--fg) 12%, transparent);
+  --display: Syne, "Syne Fallback", "Segoe UI", sans-serif;
+  --sans: Outfit, "Outfit Fallback", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --inset: clamp(20px, 4.5vw, 72px);
+  --radius: 20px;
+  --radius-sm: 8px;
+  --wash-a: rgba(232, 197, 106, 0.2);
+  --wash-b: rgba(245, 230, 184, 0.06);
+  --hair: linear-gradient(90deg, #8a6a28, #e8c56a, #fff4cc, #e8c56a, #8a6a28);
+  --btn-fill: linear-gradient(90deg, #c9a24d, #e8c56a 30%, #f3d98f 50%, #e8c56a 70%, #c9a24d);
+  --shadow-border: 0 0 0 1px rgba(232, 197, 106, 0.28), 0 12px 36px rgba(180, 130, 40, 0.12);
+}
+html[data-theme="lagoon"] {
+  --bg: #07141a; --bg-elevated: #0c1e26; --bg-subtle: #122830; --fg: #e8f7fa; --muted: #9ad0dc; --subtle: #6a9eaa;
+  --accent: #8ee0e8; --accent-fg: #062026; --cyan: #67e8f9; --violet: #c4b5fd; --ring: #c4b5fd;
+  --radius: 6px; --radius-sm: 2px;
+  --wash-a: rgba(94, 234, 212, 0.22); --wash-b: rgba(196, 181, 253, 0.16);
+  --hair: linear-gradient(90deg, #0f766e, #2dd4bf, #e0f7fa, #67e8f9, #c4b5fd, #5eead4, #0f766e);
+  --btn-fill: linear-gradient(90deg, #2dd4bf, #67e8f9 40%, #a5f3fc 55%, #c4b5fd);
+  --shadow-border: 0 0 0 1px rgba(142, 224, 232, 0.28);
+}
+html[data-theme="noir"] {
+  --bg: #050505; --bg-elevated: #0c0c0c; --bg-subtle: #141414; --fg: #f5f5f5; --muted: #b3b3b3; --subtle: #8a8a8a;
+  --accent: #ffffff; --accent-fg: #050505; --cyan: #d4d4d4; --violet: #c8c8c8; --ring: #e8e8e8;
+  --radius: 2px; --radius-sm: 1px;
+  --wash-a: rgba(255, 255, 255, 0.05); --wash-b: rgba(255, 255, 255, 0.02);
+  --hair: #ffffff;
+  --btn-fill: linear-gradient(90deg, #f2f2f2, #ffffff);
+  --shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.32);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--fg); color-scheme: dark; -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0; min-height: 100svh;
+  font: 17px/1.65 var(--sans);
+  background:
+    radial-gradient(ellipse at 50% -12%, var(--wash-a), transparent 55%),
+    radial-gradient(ellipse at 92% 0%, var(--wash-b), transparent 40%),
+    var(--bg);
+  color: var(--fg);
+}
+img { max-width: 100%; height: auto; }
+button, input { font: inherit; color: inherit; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.skip { position: absolute; left: 12px; top: -48px; z-index: 80; background: var(--accent); color: var(--accent-fg); padding: 8px 12px; }
+.skip:focus { top: 12px; }
+.wrap { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+  backdrop-filter: blur(16px);
+}
+html.is-lite .site-header { backdrop-filter: none; background: var(--bg); }
+.site-header.is-slim .bar { min-height: 52px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-height: 64px; padding: 8px 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; min-height: 44px; }
+.mark { width: 28px; height: 28px; color: var(--accent); }
+.wordmark { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -0.04em; }
+.nav { display: flex; gap: 16px; order: 1; }
+.nav a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.nav a:hover, .nav a:focus-visible { color: var(--fg); }
+.nav-tools { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin-left: auto; flex: 1; min-width: 0; }
+.nav-pop { display: contents; }
+.nav-menu { display: none; order: 6; }
+.visit-counter { display: inline-flex; gap: 6px; align-items: baseline; margin: 0 0 0 auto; order: 2; min-width: 8.5ch; visibility: hidden; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.visit-counter.is-on { visibility: visible; }
+.vc-count { color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
+.themes { display: flex; gap: 4px; order: 3; }
+#search-open { order: 4; }
+#sound-toggle { order: 5; }
+.dek a, figcaption a, .film-links a:not(.film-link), #lb-site, .site-footer a { color: var(--accent); text-underline-offset: 3px; }
+.dek a:hover, .dek a:focus-visible, figcaption a:hover, figcaption a:focus-visible,
+.film-links a:not(.film-link):hover, .film-links a:not(.film-link):focus-visible,
+#lb-site:hover, #lb-site:focus-visible, .site-footer a:hover, .site-footer a:focus-visible { color: var(--fg); }
+@media (max-width: 1100px) {
+  .bar, .site-header.is-slim .bar { flex-wrap: nowrap; height: 60px; min-height: 60px; max-height: 60px; padding-top: 0; padding-bottom: 0; }
+  .brand { min-width: 0; gap: 8px; }
+  .mark { width: 22px; height: 22px; flex: none; }
+  .wordmark { font-size: 15px; white-space: nowrap; }
+  .nav-menu { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; }
+  .nav-pop { display: none; position: absolute; z-index: 45; left: 0; right: 0; top: 100%; order: 0; padding: 8px 16px 16px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); }
+  .site-header.is-menu .nav-pop { display: flex; flex-direction: column; gap: 8px; }
+  .site-header.is-menu .nav { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-header.is-menu .themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .site-header.is-menu .themes button, .site-header.is-menu #search-open, .site-header.is-menu #sound-toggle { width: 100%; min-height: 44px; }
+}
+.themes button, .icon-btn, .film-toggle, .copy, .copy-link, .lb-close, .to-top {
+  min-height: 44px; border: 1px solid var(--border); background: transparent; color: var(--fg);
+  border-radius: var(--radius-sm); padding: 0 12px; cursor: pointer;
+}
+.themes button[aria-pressed="true"] { background: var(--btn-fill); color: var(--accent-fg); border-color: transparent; }
+.bar-hair { height: 2px; background: var(--hair); }
+html[data-theme="noir"] .bar-hair { height: 1px; background: #fff; }
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: read linear both; animation-timeline: scroll(root); }
+}
+@keyframes read { to { transform: scaleX(1); } }
+h1, h2, h3, .tiers-h, .tier-name { font-family: var(--display); font-weight: 600; letter-spacing: -0.04em; line-height: 1.12; }
+html[data-theme="aureole"] h1, html[data-theme="aureole"] h2, html[data-theme="aureole"] h3,
+:root:not([data-theme]) h1 {
+  text-shadow: 1px 0 0 rgba(245, 230, 184, 0.35), -1px 0 0 rgba(201, 162, 78, 0.4), 0 0 22px rgba(232, 197, 106, 0.28);
+}
+html[data-theme="lagoon"] h1, html[data-theme="lagoon"] h2, html[data-theme="lagoon"] h3 {
+  text-shadow: 1px 0 0 rgba(196, 181, 253, 0.45), -1px 0 0 rgba(64, 201, 192, 0.4);
+}
+html[data-theme="noir"] h1, html[data-theme="noir"] h2, html[data-theme="noir"] h3 { text-shadow: none; }
+.eyebrow { font: 12px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+.eyebrow a { color: inherit; text-decoration: none; }
+h1 { font-size: clamp(34px, 5vw, 64px); margin: 0 0 14px; }
+.kinetic span { display: inline-block; animation: word-in 0.8s var(--ease) both; }
+.kinetic span:nth-child(2) { animation-delay: 0.05s; }
+.kinetic span:nth-child(3) { animation-delay: 0.1s; }
+.kinetic span:nth-child(4) { animation-delay: 0.15s; }
+.kinetic span:nth-child(5) { animation-delay: 0.2s; }
+.kinetic span:nth-child(6) { animation-delay: 0.25s; }
+@keyframes word-in { from { transform: translateY(0.35em); } to { transform: none; } }
+html.is-still .kinetic span { animation: none; }
+.dek { font-size: 20px; color: var(--muted); margin: 0 0 18px; }
+.hero { display: grid; grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr); gap: clamp(18px, 4vw, 48px); align-items: center; width: min(1280px, calc(100% - 32px)); margin: 18px auto 36px; }
+.hero-frame { position: relative; aspect-ratio: var(--hero-ar, 3 / 4); background: var(--bg); border-radius: var(--radius); overflow: hidden; }
+.hero-frame::before { content: ""; position: absolute; inset: 0; background: var(--bg); }
+.hero-art { position: absolute; inset: 12px; }
+.hero-shift, .hero-shift picture { display: block; width: 100%; height: 100%; }
+.hero-still, .hero-video { width: 100%; height: 100%; object-fit: contain; }
+.hero-video { position: absolute; inset: 0; opacity: 0; z-index: 2; }
+.hero-frame.is-playing .hero-video { opacity: 1; }
+.hero-piece { color: var(--subtle); font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.scroll-cue { color: var(--accent); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+.hero-note { color: var(--muted); }
+@view-transition { navigation: auto; }
+::view-transition-old(guide-cover), ::view-transition-new(guide-cover) { animation-duration: 0.45s; animation-timing-function: var(--ease); }</style>
+<link rel="preload" href="/assets/f/style.75e47612cd.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/f/style.75e47612cd.css"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://guide.circularsurrealism.com/how-much-does-it-cost-to-build-a-website-with-ai/#article", "headline": "How much does it cost to build a website with AI? The real bill behind a 400+ prompt artist site", "description": "How much does it cost to build a website with AI? About $100 with a subscription, about $400 to $500 without, versus Grok Build's estimate to hire it out.", "mainEntityOfPage": "https://guide.circularsurrealism.com/how-much-does-it-cost-to-build-a-website-with-ai/", "author": {"@type": "Person", "@id": "https://circularsurrealism.com/#slowfreeze", "name": "Slowfreeze", "url": "https://circularsurrealism.com/about", "sameAs": ["https://x.com/Slowfreeze98", "https://www.transient.xyz/@slowfreeze", "https://opensea.io/Slowfreeze"]}, "publisher": {"@type": "Organization", "@id": "https://guide.circularsurrealism.com/#org", "name": "Slowfreeze Builds", "logo": {"@type": "ImageObject", "url": "https://guide.circularsurrealism.com/circular-surrealism-icon.png"}}, "isPartOf": {"@id": "https://guide.circularsurrealism.com/#website"}, "about": {"@id": "https://circularsurrealism.com/#website"}, "image": "https://guide.circularsurrealism.com/assets/og/how-much-does-it-cost-to-build-a-website-with-ai.jpg", "datePublished": "2026-11-13T10:26:17-06:00", "dateModified": "2026-11-13T10:26:17-06:00"}</script>
+<script>/* Runs in the head, before first paint. Picks the theme, hero, and films.
+   The hero image is always a local still so a minted video can never be LCP. */
+(function () {
+  var pieces = [{"s":"knight-img-2210","t":"lagoon","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-2210-480.f8d2bd197d.avif 480w, /assets/c/knight-img-2210-800.8d60d8cec7.avif 800w, /assets/c/knight-img-2210-1200.4f35a8e443.avif 1200w, /assets/c/knight-img-2210-1600.01ec7e82a1.avif 1600w","wv":"/assets/c/knight-img-2210-480.328502ca12.webp 480w, /assets/c/knight-img-2210-800.1ed88fe657.webp 800w, /assets/c/knight-img-2210-1200.08fe6691fc.webp 1200w, /assets/c/knight-img-2210-1600.242710cbe4.webp 1600w, /assets/c/knight-img-2210-2400.eda0b06800.webp 2400w","j":"/assets/c/knight-img-2210-jpg.2bd7bf673e.jpg","full":"/assets/c/knight-img-2210-2400.eda0b06800.webp","b":"data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAQCdASoNABAABYCAJbAABHQAAP7NkXa7/03bw5hWg//1PszyJqDhr3/8l4E70qOv8FEOMQNvyxjLEuTWbCwn3FZ04wInFM9nGfk5WrAAAA=="},{"s":"knight-img-2213","t":"lagoon","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-2213-480.e995c659b4.avif 480w, /assets/c/knight-img-2213-800.1471d349ec.avif 800w, /assets/c/knight-img-2213-1200.08d7ff0276.avif 1200w, /assets/c/knight-img-2213-1600.74751c3c33.avif 1600w","wv":"/assets/c/knight-img-2213-480.e87b88f858.webp 480w, /assets/c/knight-img-2213-800.95e23425c2.webp 800w, /assets/c/knight-img-2213-1200.570455ce8f.webp 1200w, /assets/c/knight-img-2213-1600.2a069cdb66.webp 1600w, /assets/c/knight-img-2213-2400.9961f9891b.webp 2400w","j":"/assets/c/knight-img-2213-jpg.9039c9f655.jpg","full":"/assets/c/knight-img-2213-2400.9961f9891b.webp","b":"data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQAQCdASoNABAABYCAJYgABHQAAP7mQP+o/VK/mr/dV7vk7v776/FqOpiXagbE2bu0Wz7YrONY35pSKKnDn0jw8BrJj19cPZN0uxHpurgiuvmjh/7O9YzyEmdFmCiAAAA="},{"s":"knight-img-2219","t":"lagoon","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-2219-480.f5d1d26b0b.avif 480w, /assets/c/knight-img-2219-800.3a533f4f92.avif 800w, /assets/c/knight-img-2219-1200.d898ad0f87.avif 1200w, /assets/c/knight-img-2219-1600.3669b2eb18.avif 1600w","wv":"/assets/c/knight-img-2219-480.aad25109bf.webp 480w, /assets/c/knight-img-2219-800.f89f20c9d7.webp 800w, /assets/c/knight-img-2219-1200.36bb9cbb90.webp 1200w, /assets/c/knight-img-2219-1600.0efee5c351.webp 1600w, /assets/c/knight-img-2219-2400.c9befd6381.webp 2400w","j":"/assets/c/knight-img-2219-jpg.5a2bcfe200.jpg","full":"/assets/c/knight-img-2219-2400.c9befd6381.webp","b":"data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAQCdASoNABAABYCAJQAAjoAA/tsPw9tbAZ0HMXlp/+zx7QMJ8qyR3N/edgXLxBJQW4AHLAMeZ2PdkMHP/XmfH+FLb4gu8IXPf1m8kb18laBJOgzM6DkhkgA="},{"s":"knight-img-2795","t":"lagoon","a":"Based Knight, finished still","k":"knight","w":2400,"h":3030,"av":"/assets/c/knight-img-2795-480.3426c0fa9e.avif 480w, /assets/c/knight-img-2795-800.72e64744a3.avif 800w, /assets/c/knight-img-2795-1200.5c5b74f110.avif 1200w, /assets/c/knight-img-2795-1600.fbb88b3ceb.avif 1600w","wv":"/assets/c/knight-img-2795-480.2cfb4e8469.webp 480w, /assets/c/knight-img-2795-800.23dd65f3cf.webp 800w, /assets/c/knight-img-2795-1200.06e4be3ecb.webp 1200w, /assets/c/knight-img-2795-1600.828fc344e5.webp 1600w, /assets/c/knight-img-2795-2400.4a43122648.webp 2400w","j":"/assets/c/knight-img-2795-jpg.0571a97509.jpg","full":"/assets/c/knight-img-2795-2400.4a43122648.webp","b":"data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAQCdASoNABAABYCAJbAABHQAAP7m/n/5Ff8lj5wOH6u842zwiKhFpNEF9mvWhGzKNdBIpt7+WxX8+HrsO/STe/eFv/8wMvtj7CzmGtAOXv3vUJViagXIQqwAAA=="},{"s":"knight-img-4105","t":"lagoon","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-4105-480.e2316c2b72.avif 480w, /assets/c/knight-img-4105-800.881764bf17.avif 800w, /assets/c/knight-img-4105-1200.b108bc7128.avif 1200w, /assets/c/knight-img-4105-1600.c589cbe272.avif 1600w","wv":"/assets/c/knight-img-4105-480.b4721df587.webp 480w, /assets/c/knight-img-4105-800.4888b82165.webp 800w, /assets/c/knight-img-4105-1200.9ad9b865dc.webp 1200w, /assets/c/knight-img-4105-1600.4a93356e7a.webp 1600w, /assets/c/knight-img-4105-2400.40dfc0c1df.webp 2400w","j":"/assets/c/knight-img-4105-jpg.5578078f1d.jpg","full":"/assets/c/knight-img-4105-2400.40dfc0c1df.webp","b":"data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQAQCdASoNABAABYCAJbAABHQAAP2yEv8njb6bul7X399YQJOxte6/dZ9G/a1vSJgikTzOJdt7m2uhkj8AHA1//taR7f24xBUx42AtAA2ub0Hw+hovh8AA"},{"s":"knight-img-4115","t":"lagoon","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-4115-480.943d8da91b.avif 480w, /assets/c/knight-img-4115-800.006a3906b4.avif 800w, /assets/c/knight-img-4115-1200.d4b43b1cf9.avif 1200w, /assets/c/knight-img-4115-1600.4c42f9dff9.avif 1600w","wv":"/assets/c/knight-img-4115-480.a2505a7868.webp 480w, /assets/c/knight-img-4115-800.7adcb41910.webp 800w, /assets/c/knight-img-4115-1200.d755db8ec0.webp 1200w, /assets/c/knight-img-4115-1600.1e819a0c38.webp 1600w, /assets/c/knight-img-4115-2400.fc94650d42.webp 2400w","j":"/assets/c/knight-img-4115-jpg.d43aa0ab3b.jpg","full":"/assets/c/knight-img-4115-2400.fc94650d42.webp","b":"data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAQCdASoNABAABYCAJbAABYwAAP6Ka/nzz2hcjAUE4XoqGD2r76ER6glOWd+NwbhmbqN5XmMPZXEGgBgTUHclhK5tMketsTc/6S6W1wAAAA=="},{"s":"knight-img-4983","t":"lagoon","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-4983-480.f731ff1fc4.avif 480w, /assets/c/knight-img-4983-800.af671d24b3.avif 800w, /assets/c/knight-img-4983-1200.125a96e4c9.avif 1200w, /assets/c/knight-img-4983-1600.e77239be88.avif 1600w","wv":"/assets/c/knight-img-4983-480.6867cda9f3.webp 480w, /assets/c/knight-img-4983-800.b45f1d35d5.webp 800w, /assets/c/knight-img-4983-1200.6d048d0762.webp 1200w, /assets/c/knight-img-4983-1600.bc2d3c1c88.webp 1600w, /assets/c/knight-img-4983-2400.404e0d2f2e.webp 2400w","j":"/assets/c/knight-img-4983-jpg.ec5ed03918.jpg","full":"/assets/c/knight-img-4983-2400.404e0d2f2e.webp","b":"data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAQCdASoNABAABYCAJbAABHQAAP7bDkhcxv3egzoLIQ9IbF9eJdRsJ8zUDW+LBziVJbUas5NmjD/8X4ej9RoapiIHeDcIL9ZkvA8T5aQyLXT52PSt/qjaYGgAAA=="},{"s":"knight-img-7876","t":"lagoon","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-7876-480.8750aca155.avif 480w, /assets/c/knight-img-7876-800.8dd82aed80.avif 800w, /assets/c/knight-img-7876-1200.4b022af8d3.avif 1200w, /assets/c/knight-img-7876-1600.acc16876a1.avif 1600w","wv":"/assets/c/knight-img-7876-480.4fbb636219.webp 480w, /assets/c/knight-img-7876-800.704acd74ff.webp 800w, /assets/c/knight-img-7876-1200.af4c1c0de2.webp 1200w, /assets/c/knight-img-7876-1600.45a915591c.webp 1600w, /assets/c/knight-img-7876-2400.75f079332e.webp 2400w","j":"/assets/c/knight-img-7876-jpg.9232165c16.jpg","full":"/assets/c/knight-img-7876-2400.75f079332e.webp","b":"data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAQCdASoNABAABYCAJbAABHQAAP7dDxNb/8LfpaP+AlP734Uf993HJVWUCssJnNZnC09VtZ4qZbg/7pP0RA4In/XqlmWudHAAAA=="},{"s":"mystic-orb-45","t":"lagoon","a":"Mystic Orb #45","k":"orb","w":2400,"h":3186,"av":"/assets/c/mystic-orb-45-480.26b9fa8a69.avif 480w, /assets/c/mystic-orb-45-800.d8d82bd5e4.avif 800w, /assets/c/mystic-orb-45-1200.3d634014f6.avif 1200w, /assets/c/mystic-orb-45-1600.cdf1ded56d.avif 1600w","wv":"/assets/c/mystic-orb-45-480.5b0de0f5f2.webp 480w, /assets/c/mystic-orb-45-800.4f469e6b3a.webp 800w, /assets/c/mystic-orb-45-1200.2e5bf95d7b.webp 1200w, /assets/c/mystic-orb-45-1600.03d417f75a.webp 1600w, /assets/c/mystic-orb-45-2400.9f05ff99fb.webp 2400w","j":"/assets/c/mystic-orb-45-jpg.007768365e.jpg","full":"/assets/c/mystic-orb-45-2400.9f05ff99fb.webp","b":"data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAQCdASoMABAABYCAJbAABHQAAP7HfGmb+VDJEw0XFKvHwq8xR90I9lvAHoTG6BFTcIr/O1UoXf+vWlbsfCQA"},{"s":"mystic-orb-46","t":"lagoon","a":"Mystic Orb #46","k":"orb","w":2400,"h":1958,"av":"/assets/c/mystic-orb-46-480.8a939a5b64.avif 480w, /assets/c/mystic-orb-46-800.9bcca6163e.avif 800w, /assets/c/mystic-orb-46-1200.1e833fab31.avif 1200w, /assets/c/mystic-orb-46-1600.7800dd65ef.avif 1600w","wv":"/assets/c/mystic-orb-46-480.6822480818.webp 480w, /assets/c/mystic-orb-46-800.03be98b267.webp 800w, /assets/c/mystic-orb-46-1200.da22b15fa6.webp 1200w, /assets/c/mystic-orb-46-1600.ff52b61e55.webp 1600w, /assets/c/mystic-orb-46-2400.611aeaddb0.webp 2400w","j":"/assets/c/mystic-orb-46-jpg.42d4fad469.jpg","full":"/assets/c/mystic-orb-46-2400.611aeaddb0.webp","b":"data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAQCdASoQAA0ABYCAJbAABHQAAP6xHw7jcpY8C+ut0vz3HdlgLRuTOOZIPA2rGnDyu6loWDc8mMC/pggkULMiDl9piJ/BlttD7/qqnm6kXgAA"},{"s":"mystic-orb-49","t":"lagoon","a":"Mystic Orb #49","k":"orb","w":2400,"h":1958,"av":"/assets/c/mystic-orb-49-480.e6c531ae50.avif 480w, /assets/c/mystic-orb-49-800.a12dff561a.avif 800w, /assets/c/mystic-orb-49-1200.22f52d2955.avif 1200w, /assets/c/mystic-orb-49-1600.8e64a3210c.avif 1600w","wv":"/assets/c/mystic-orb-49-480.5fd0617add.webp 480w, /assets/c/mystic-orb-49-800.bbcbca1923.webp 800w, /assets/c/mystic-orb-49-1200.1f3555b5c4.webp 1200w, /assets/c/mystic-orb-49-1600.4b13de5d6c.webp 1600w, /assets/c/mystic-orb-49-2400.b87f0f5acb.webp 2400w","j":"/assets/c/mystic-orb-49-jpg.639b512a95.jpg","full":"/assets/c/mystic-orb-49-2400.b87f0f5acb.webp","b":"data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAQCdASoQAA0ABYCAJbAABHQAAP7YmAv7X7LdzL+kM44ViEfUg+wzcLfqqxPQKR7/5/lNMlIILNAiwzNprY3h/5G2+DFMW+zsHcQAAAA="},{"s":"mystic-orb-28","t":"lagoon","a":"Mystic Orb #28","k":"orb","w":2400,"h":1345,"av":"/assets/c/mystic-orb-28-480.7f1df68696.avif 480w, /assets/c/mystic-orb-28-800.dae8c9198b.avif 800w, /assets/c/mystic-orb-28-1200.4b1fe6e561.avif 1200w, /assets/c/mystic-orb-28-1600.f0bc807b4a.avif 1600w","wv":"/assets/c/mystic-orb-28-480.1d7f67dd89.webp 480w, /assets/c/mystic-orb-28-800.722487a6c6.webp 800w, /assets/c/mystic-orb-28-1200.93b4e83b63.webp 1200w, /assets/c/mystic-orb-28-1600.0bd6d6a706.webp 1600w, /assets/c/mystic-orb-28-2400.1ad374c789.webp 2400w","j":"/assets/c/mystic-orb-28-jpg.b484a7a175.jpg","full":"/assets/c/mystic-orb-28-2400.1ad374c789.webp","b":"data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAQCdASoQAAkABYCAJaAABHQAAP6cHyv//b39y+ZS7vmXecPqGpzDQPQlv69D1eLUy0mNEJKbdZdcihb2OBC7WA4vCxe4sZkAAA=="},{"s":"mystic-orb-54","t":"lagoon","a":"Mystic Orb #54","k":"orb","w":2400,"h":1958,"av":"/assets/c/mystic-orb-54-480.3b600b70e7.avif 480w, /assets/c/mystic-orb-54-800.0d8cdff9f6.avif 800w, /assets/c/mystic-orb-54-1200.2877dd96ae.avif 1200w, /assets/c/mystic-orb-54-1600.df7c97a5da.avif 1600w","wv":"/assets/c/mystic-orb-54-480.603365a2aa.webp 480w, /assets/c/mystic-orb-54-800.152d18a93d.webp 800w, /assets/c/mystic-orb-54-1200.5f2409488f.webp 1200w, /assets/c/mystic-orb-54-1600.370f6fb0d8.webp 1600w, /assets/c/mystic-orb-54-2400.ca773b0e46.webp 2400w","j":"/assets/c/mystic-orb-54-jpg.edac33c13b.jpg","full":"/assets/c/mystic-orb-54-2400.ca773b0e46.webp","b":"data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAQCdASoQAA0ABYCAJbAABHQAAP7hJZf/kN/79XCSfRNuS8j1xteNN2Q3QY+MHqytmd2fF2SJ9qkOzWuvjG0sS3cfrxvynrJW/9SkneN72GAA"},{"s":"mystic-orb-58","t":"lagoon","a":"Mystic Orb #58","k":"orb","w":2400,"h":1946,"av":"/assets/c/mystic-orb-58-480.aa9a0fb92a.avif 480w, /assets/c/mystic-orb-58-800.c1278b4811.avif 800w, /assets/c/mystic-orb-58-1200.f552f7b47f.avif 1200w, /assets/c/mystic-orb-58-1600.e133b642e4.avif 1600w","wv":"/assets/c/mystic-orb-58-480.f216e76028.webp 480w, /assets/c/mystic-orb-58-800.86754149cf.webp 800w, /assets/c/mystic-orb-58-1200.13254c816c.webp 1200w, /assets/c/mystic-orb-58-1600.e57cdeb0d1.webp 1600w, /assets/c/mystic-orb-58-2400.1fdf0e5382.webp 2400w","j":"/assets/c/mystic-orb-58-jpg.1f687b16c2.jpg","full":"/assets/c/mystic-orb-58-2400.1fdf0e5382.webp","b":"data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQAQCdASoQAA0ABYCAJbAABHQAAP7SfLXNoVfnGMhk27n4X7/io3JxWgcNx9mbndfp+K9HVEMP+uvES+k3GnwWBemOY0lfjgU0acgyRbKdYCSYAMOXSKysX5wX/m4U8vB4j9hdNS5efgAA"},{"s":"knight-img-2066","t":"aureole","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-2066-480.5b1edc6bfa.avif 480w, /assets/c/knight-img-2066-800.a32f6c210a.avif 800w, /assets/c/knight-img-2066-1200.68e068f473.avif 1200w, /assets/c/knight-img-2066-1600.31c75d6a5e.avif 1600w","wv":"/assets/c/knight-img-2066-480.7e02bcd6af.webp 480w, /assets/c/knight-img-2066-800.5cf66678b6.webp 800w, /assets/c/knight-img-2066-1200.cabcd38861.webp 1200w, /assets/c/knight-img-2066-1600.fdd36c558a.webp 1600w, /assets/c/knight-img-2066-2400.8d1f6694a1.webp 2400w","j":"/assets/c/knight-img-2066-jpg.d9ac6388bb.jpg","full":"/assets/c/knight-img-2066-2400.8d1f6694a1.webp","b":"data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAQCdASoNABAABYCAJaAABHQAAP7dD/YzybmYe/tdod7+rpS/7/TYlrmWmjKVH7l3knbqsVBKGYA3m4Sr7y7iMznU4juzvazz0Pe1G+P/PDIFn8AAAA=="},{"s":"knight-img-2151","t":"aureole","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-2151-480.8f060cf6a7.avif 480w, /assets/c/knight-img-2151-800.91cfb9b6c8.avif 800w, /assets/c/knight-img-2151-1200.1039a47d85.avif 1200w, /assets/c/knight-img-2151-1600.3aab6d73db.avif 1600w","wv":"/assets/c/knight-img-2151-480.6ebdc30913.webp 480w, /assets/c/knight-img-2151-800.f555609288.webp 800w, /assets/c/knight-img-2151-1200.63a78d880c.webp 1200w, /assets/c/knight-img-2151-1600.81b67d8bea.webp 1600w, /assets/c/knight-img-2151-2400.b3a94690e1.webp 2400w","j":"/assets/c/knight-img-2151-jpg.340b93d160.jpg","full":"/assets/c/knight-img-2151-2400.b3a94690e1.webp","b":"data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAQCdASoNABAABYCAJQAAjoAA/s3ZPuH/5cwtiP3VLcQFd/5L3atNBhZXk1kXTGx18nltc8NfDZXeereCpmoxCfySHftPb85Inab+AkZoAA=="},{"s":"knight-img-2872","t":"aureole","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-2872-480.1807a4f4e8.avif 480w, /assets/c/knight-img-2872-800.1051aff623.avif 800w, /assets/c/knight-img-2872-1200.275f516cd1.avif 1200w, /assets/c/knight-img-2872-1600.bd4de0b590.avif 1600w","wv":"/assets/c/knight-img-2872-480.1997eab4e1.webp 480w, /assets/c/knight-img-2872-800.08ad267fd6.webp 800w, /assets/c/knight-img-2872-1200.20ae6e74e5.webp 1200w, /assets/c/knight-img-2872-1600.043fa8b499.webp 1600w, /assets/c/knight-img-2872-2400.1798e867d0.webp 2400w","j":"/assets/c/knight-img-2872-jpg.4540ab2aab.jpg","full":"/assets/c/knight-img-2872-2400.1798e867d0.webp","b":"data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAQCdASoNABAABYCAJbAABHQAAP2zUvK/fhJact/4EYqJt7LUURYujQG6pAGitJOitlHfq/cw/ZN3tOVdcb7/vgPHf0cbvbgN3ujhgAA="},{"s":"knight-img-2894","t":"aureole","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-2894-480.fd6b1ad423.avif 480w, /assets/c/knight-img-2894-800.f817758f4c.avif 800w, /assets/c/knight-img-2894-1200.70c92e5db1.avif 1200w, /assets/c/knight-img-2894-1600.ddb9d77a0b.avif 1600w","wv":"/assets/c/knight-img-2894-480.d3193341fb.webp 480w, /assets/c/knight-img-2894-800.47ba51c3e4.webp 800w, /assets/c/knight-img-2894-1200.05d1ce801b.webp 1200w, /assets/c/knight-img-2894-1600.eb937195b9.webp 1600w, /assets/c/knight-img-2894-2400.73e2c76f2b.webp 2400w","j":"/assets/c/knight-img-2894-jpg.7eb615401a.jpg","full":"/assets/c/knight-img-2894-2400.73e2c76f2b.webp","b":"data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABQAQCdASoNABAABYCAJbAABHQAAP6DhhH/cgsPC611oW1ZYmkt+RZh51QmM/MEN0FnUaJj5m04kEdtm6Tn6bv/VWls2Xf4MttPgAAA"},{"s":"knight-img-4940","t":"aureole","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-4940-480.9d06a200a6.avif 480w, /assets/c/knight-img-4940-800.5e085ff139.avif 800w, /assets/c/knight-img-4940-1200.709fb5caac.avif 1200w, /assets/c/knight-img-4940-1600.977f103f6a.avif 1600w","wv":"/assets/c/knight-img-4940-480.43e2346d47.webp 480w, /assets/c/knight-img-4940-800.f60fc691a0.webp 800w, /assets/c/knight-img-4940-1200.03d3f89dc1.webp 1200w, /assets/c/knight-img-4940-1600.ae2c6d52f4.webp 1600w, /assets/c/knight-img-4940-2400.b9a2c2b51d.webp 2400w","j":"/assets/c/knight-img-4940-jpg.3f8d280137.jpg","full":"/assets/c/knight-img-4940-2400.b9a2c2b51d.webp","b":"data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQAQCdASoNABAABYCAJYwABHQAAP5Ktun/uu59Uv/4o39EvxjAul+AF5IAQ24F5rtM2/nyafzX/Vn2UvLXf4K370YGsfW/6MdFLUyuG9lLtJx/xfvuAgAA"},{"s":"knight-img-8101","t":"aureole","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-8101-480.7f07b2bdb5.avif 480w, /assets/c/knight-img-8101-800.e88f136e09.avif 800w, /assets/c/knight-img-8101-1200.9a2a4fbb46.avif 1200w, /assets/c/knight-img-8101-1600.12ee7ea337.avif 1600w","wv":"/assets/c/knight-img-8101-480.982955ed3e.webp 480w, /assets/c/knight-img-8101-800.d424548ce7.webp 800w, /assets/c/knight-img-8101-1200.6b65043197.webp 1200w, /assets/c/knight-img-8101-1600.c25f790824.webp 1600w, /assets/c/knight-img-8101-2400.1b148ceffb.webp 2400w","j":"/assets/c/knight-img-8101-jpg.762657b12b.jpg","full":"/assets/c/knight-img-8101-2400.1b148ceffb.webp","b":"data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABQAQCdASoNABAABYCAJbAABHQAAP7bBqW9HsYCXrVP/cGaNkBu3slPsONF8xV+VGCXaZ7u9mrf+qjtTcj52PfAAAA="},{"s":"knight-img-8141","t":"aureole","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-8141-480.163242cc35.avif 480w, /assets/c/knight-img-8141-800.b30824b48d.avif 800w, /assets/c/knight-img-8141-1200.5600a22332.avif 1200w, /assets/c/knight-img-8141-1600.ac96eb2d01.avif 1600w","wv":"/assets/c/knight-img-8141-480.0079ee8ef7.webp 480w, /assets/c/knight-img-8141-800.1f4e3163f7.webp 800w, /assets/c/knight-img-8141-1200.86113e9db9.webp 1200w, /assets/c/knight-img-8141-1600.8d865764ad.webp 1600w, /assets/c/knight-img-8141-2400.016636c25e.webp 2400w","j":"/assets/c/knight-img-8141-jpg.0d46fd9b38.jpg","full":"/assets/c/knight-img-8141-2400.016636c25e.webp","b":"data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAQCdASoNABAABYCAJaAABHQAAP7hI3yuv9Jxbcwi8khRwTv8eG/l9RnyqRO0oftYZ02G6fGusxp2XmSI2oaYOVVWS/om+nRwBeBCm75t7MeXi/dhYTh6JP73LRJH52Pa4AAA"},{"s":"knight-img-8200","t":"aureole","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-8200-480.71e9bf2315.avif 480w, /assets/c/knight-img-8200-800.488fd71176.avif 800w, /assets/c/knight-img-8200-1200.daf2c6b233.avif 1200w, /assets/c/knight-img-8200-1600.b5f6fa23f6.avif 1600w","wv":"/assets/c/knight-img-8200-480.46725952cd.webp 480w, /assets/c/knight-img-8200-800.3000a83c9d.webp 800w, /assets/c/knight-img-8200-1200.b8209a0579.webp 1200w, /assets/c/knight-img-8200-1600.fc30ddd40c.webp 1600w, /assets/c/knight-img-8200-2400.372a3dd5a8.webp 2400w","j":"/assets/c/knight-img-8200-jpg.6db6da5aec.jpg","full":"/assets/c/knight-img-8200-2400.372a3dd5a8.webp","b":"data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQAQCdASoNABAABYCAJbAABHQAAP7nz8HnnG//iyW8fWcLpnQrQHDMiqBB7thC/qlPmxGBb714durrKd7Z+2dAZC+BiBxf7ssdlwdG5R4pJ/eJMTvmPX4AAAA="},{"s":"mystic-orb-43","t":"aureole","a":"Mystic Orb #43","k":"orb","w":2400,"h":1958,"av":"/assets/c/mystic-orb-43-480.2a28722328.avif 480w, /assets/c/mystic-orb-43-800.64036141d7.avif 800w, /assets/c/mystic-orb-43-1200.91854c73cf.avif 1200w, /assets/c/mystic-orb-43-1600.00444e678d.avif 1600w","wv":"/assets/c/mystic-orb-43-480.68728dd519.webp 480w, /assets/c/mystic-orb-43-800.72ab838796.webp 800w, /assets/c/mystic-orb-43-1200.d45d038d07.webp 1200w, /assets/c/mystic-orb-43-1600.08c0badb53.webp 1600w, /assets/c/mystic-orb-43-2400.d67fa8e19a.webp 2400w","j":"/assets/c/mystic-orb-43-jpg.0715b6bf3d.jpg","full":"/assets/c/mystic-orb-43-2400.d67fa8e19a.webp","b":"data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAQCdASoQAA0ABYCAJagABP2AAPs+///B5/4n6/y0v48QDN/KhguABa1OOdTemcT06wc6cKoJ658ePpCuBvQKlM8Y+BzCLXmj5QPNEcuAAA=="},{"s":"mystic-orb-29","t":"aureole","a":"Mystic Orb #29","k":"orb","w":2400,"h":1345,"av":"/assets/c/mystic-orb-29-480.822f714178.avif 480w, /assets/c/mystic-orb-29-800.d31068c95c.avif 800w, /assets/c/mystic-orb-29-1200.ebfb24495d.avif 1200w, /assets/c/mystic-orb-29-1600.5ec469b14b.avif 1600w","wv":"/assets/c/mystic-orb-29-480.8f29097daa.webp 480w, /assets/c/mystic-orb-29-800.cb89c46772.webp 800w, /assets/c/mystic-orb-29-1200.7345662382.webp 1200w, /assets/c/mystic-orb-29-1600.f709fe66e7.webp 1600w, /assets/c/mystic-orb-29-2400.401da2942c.webp 2400w","j":"/assets/c/mystic-orb-29-jpg.aa58a5930d.jpg","full":"/assets/c/mystic-orb-29-2400.401da2942c.webp","b":"data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAQCdASoQAAkABYCAJQAAjoAA/tJ/dcV//tH3mX6Z8i/+0okNQN8fppqe1+A+lUJQncLh8clR2qoJ+L4MQUf4kDOmf1hX7mYktON+/55YgAAA"},{"s":"mystic-orb-38","t":"aureole","a":"Mystic Orb #38","k":"orb","w":2400,"h":1345,"av":"/assets/c/mystic-orb-38-480.a70e157534.avif 480w, /assets/c/mystic-orb-38-800.dd7f45a843.avif 800w, /assets/c/mystic-orb-38-1200.f1fcebb420.avif 1200w, /assets/c/mystic-orb-38-1600.ef978a8ec6.avif 1600w","wv":"/assets/c/mystic-orb-38-480.2ba5956f55.webp 480w, /assets/c/mystic-orb-38-800.ff5135cdd0.webp 800w, /assets/c/mystic-orb-38-1200.862833e565.webp 1200w, /assets/c/mystic-orb-38-1600.615191cb16.webp 1600w, /assets/c/mystic-orb-38-2400.5195d4bc82.webp 2400w","j":"/assets/c/mystic-orb-38-jpg.a8b6cd5446.jpg","full":"/assets/c/mystic-orb-38-2400.5195d4bc82.webp","b":"data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAQCdASoQAAkABYCAJQAAjoAA/uNT7r2s3f/GI8v8szRvADf5WVdYM2rga004XJ2y4Luv47s3Miw9O0G32crvt23Zv8Hx8qyR4vZBenwOiWEAAAA="},{"s":"mystic-orb-39","t":"aureole","a":"Mystic Orb #39","k":"orb","w":2400,"h":1958,"av":"/assets/c/mystic-orb-39-480.89b9a3a00b.avif 480w, /assets/c/mystic-orb-39-800.fd3c4fbfe9.avif 800w, /assets/c/mystic-orb-39-1200.3ba8f91558.avif 1200w, /assets/c/mystic-orb-39-1600.e35ca2e924.avif 1600w","wv":"/assets/c/mystic-orb-39-480.82558e1d1f.webp 480w, /assets/c/mystic-orb-39-800.ffd4752b6c.webp 800w, /assets/c/mystic-orb-39-1200.cd0a4e0d2d.webp 1200w, /assets/c/mystic-orb-39-1600.c369c0211f.webp 1600w, /assets/c/mystic-orb-39-2400.c58ba86c75.webp 2400w","j":"/assets/c/mystic-orb-39-jpg.c4bf5430e4.jpg","full":"/assets/c/mystic-orb-39-2400.c58ba86c75.webp","b":"data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAQCdASoQAA0ABYCAJbAABP2AAP7mQWHbNy/vnTvoXHc7fGP+dRBZTvbFdg/jfrrSUGrba6EYtcAA"},{"s":"knight-img-2169","t":"noir","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-2169-480.64c6276162.avif 480w, /assets/c/knight-img-2169-800.99fc3da506.avif 800w, /assets/c/knight-img-2169-1200.4c54e85967.avif 1200w, /assets/c/knight-img-2169-1600.1e063fa980.avif 1600w","wv":"/assets/c/knight-img-2169-480.fc5e4e5c9c.webp 480w, /assets/c/knight-img-2169-800.99b1a3c8f8.webp 800w, /assets/c/knight-img-2169-1200.c6828bbafc.webp 1200w, /assets/c/knight-img-2169-1600.0c2a9bddad.webp 1600w, /assets/c/knight-img-2169-2400.1f5015d990.webp 2400w","j":"/assets/c/knight-img-2169-jpg.4522b1d19e.jpg","full":"/assets/c/knight-img-2169-2400.1f5015d990.webp","b":"data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAQCdASoNABAABYCAJQAAjoAA/tJuRWVuS3/9s30NMZR/TCgPEIPmJMva/2ivNdzmXwNO+Mr7xz+7K+F/R1WHHvJSR+k2irSpr8J8AAA="},{"s":"knight-img-3680","t":"noir","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-3680-480.1e52a830d9.avif 480w, /assets/c/knight-img-3680-800.b708205a00.avif 800w, /assets/c/knight-img-3680-1200.3375d67aec.avif 1200w, /assets/c/knight-img-3680-1600.ff3d532d2b.avif 1600w","wv":"/assets/c/knight-img-3680-480.ca25950ebd.webp 480w, /assets/c/knight-img-3680-800.806bc03db0.webp 800w, /assets/c/knight-img-3680-1200.139207a93c.webp 1200w, /assets/c/knight-img-3680-1600.7bb79bce80.webp 1600w, /assets/c/knight-img-3680-2400.8c40e9f135.webp 2400w","j":"/assets/c/knight-img-3680-jpg.57a7692a6a.jpg","full":"/assets/c/knight-img-3680-2400.8c40e9f135.webp","b":"data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAQCdASoNABAABYCAJQAAwNAA5D7/srj7fK+hVzTX/7UmH2l8n18ng051vG7QuewWYXwa/P9UArKesXWkutmvIEkh3NVS03Dn7mQAAAA="},{"s":"knight-img-4071","t":"noir","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-4071-480.6874a06544.avif 480w, /assets/c/knight-img-4071-800.a2a41168db.avif 800w, /assets/c/knight-img-4071-1200.f749869e6b.avif 1200w, /assets/c/knight-img-4071-1600.fb8d6bf7ea.avif 1600w","wv":"/assets/c/knight-img-4071-480.d00a9d9f8f.webp 480w, /assets/c/knight-img-4071-800.bc2faa393a.webp 800w, /assets/c/knight-img-4071-1200.f86bdd51ff.webp 1200w, /assets/c/knight-img-4071-1600.6295a4969d.webp 1600w, /assets/c/knight-img-4071-2400.86dedcf706.webp 2400w","j":"/assets/c/knight-img-4071-jpg.8604c54fdf.jpg","full":"/assets/c/knight-img-4071-2400.86dedcf706.webp","b":"data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAQCdASoNABAABYCAJYgABP2AAP7H+eNnyKL8u/Xv+IXftJ9lDJ6CR+y/n7O0JhxL180DNMnJ1YwG0rEqcYT8hyX3GNc+2zd8IegUTyX5BmXzsAsAAA=="},{"s":"knight-img-4666","t":"noir","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-4666-480.f95b39407e.avif 480w, /assets/c/knight-img-4666-800.0a9b7880a1.avif 800w, /assets/c/knight-img-4666-1200.ee565dbd64.avif 1200w, /assets/c/knight-img-4666-1600.d186824f96.avif 1600w","wv":"/assets/c/knight-img-4666-480.cf7296e42f.webp 480w, /assets/c/knight-img-4666-800.a33d60f0a4.webp 800w, /assets/c/knight-img-4666-1200.c4d01b0aa6.webp 1200w, /assets/c/knight-img-4666-1600.007a2582a6.webp 1600w, /assets/c/knight-img-4666-2400.f74ac8e3c5.webp 2400w","j":"/assets/c/knight-img-4666-jpg.3d9cf07f7a.jpg","full":"/assets/c/knight-img-4666-2400.f74ac8e3c5.webp","b":"data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQAQCdASoNABAABYCAJYwABHQAAP7H+dl7/c6bH/OR+tfkebZ5bdbrbIuZnneaJVQmAP3H0+ymoIEM5LFqGQFUwbYL6ofckukPAA1HWQhBiGGuPsQ6PJnAgAA="},{"s":"knight-img-4685","t":"noir","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-4685-480.ff7280480a.avif 480w, /assets/c/knight-img-4685-800.2d99575c46.avif 800w, /assets/c/knight-img-4685-1200.3fa60194be.avif 1200w, /assets/c/knight-img-4685-1600.39f01d97b1.avif 1600w","wv":"/assets/c/knight-img-4685-480.ed15d57aa1.webp 480w, /assets/c/knight-img-4685-800.d5a2cad373.webp 800w, /assets/c/knight-img-4685-1200.ca8f57d056.webp 1200w, /assets/c/knight-img-4685-1600.e37ec43eb2.webp 1600w, /assets/c/knight-img-4685-2400.f10bcaa2b0.webp 2400w","j":"/assets/c/knight-img-4685-jpg.f03a6d6160.jpg","full":"/assets/c/knight-img-4685-2400.f10bcaa2b0.webp","b":"data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAQCdASoNABAABYCAJQAAjoAA/tsPz73Tcb+N+CveoZRHnYFoOhri9mbX3yLpXMxlfm8hQQP6xoNQhHltE3fKpu6Z8Xdn1MjCleLgAAA="},{"s":"knight-img-4706","t":"noir","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-4706-480.b27420e70b.avif 480w, /assets/c/knight-img-4706-800.5164fb5ff8.avif 800w, /assets/c/knight-img-4706-1200.4d5eb22a81.avif 1200w, /assets/c/knight-img-4706-1600.3b2ef281ae.avif 1600w","wv":"/assets/c/knight-img-4706-480.34376604c0.webp 480w, /assets/c/knight-img-4706-800.3622f5f339.webp 800w, /assets/c/knight-img-4706-1200.9b0d54cb10.webp 1200w, /assets/c/knight-img-4706-1600.0bd79e869c.webp 1600w, /assets/c/knight-img-4706-2400.57ebf549e5.webp 2400w","j":"/assets/c/knight-img-4706-jpg.380b8dfad4.jpg","full":"/assets/c/knight-img-4706-2400.57ebf549e5.webp","b":"data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAQCdASoNABAABYCAJYwABHQAAPs/rF4IubLrttyq3Wsr5ZioDuxIg0PvbVk9bZkiynQ1ZAbaUCtOR/Ls65H8Z3zL868db/90o+lmAAA="},{"s":"knight-img-4738","t":"noir","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-4738-480.98785dbaa0.avif 480w, /assets/c/knight-img-4738-800.854eb4c0d5.avif 800w, /assets/c/knight-img-4738-1200.b6fb905786.avif 1200w, /assets/c/knight-img-4738-1600.825ffedc48.avif 1600w","wv":"/assets/c/knight-img-4738-480.b9b46523fe.webp 480w, /assets/c/knight-img-4738-800.eb9c7a1bbf.webp 800w, /assets/c/knight-img-4738-1200.3d31c31a79.webp 1200w, /assets/c/knight-img-4738-1600.d6415869a8.webp 1600w, /assets/c/knight-img-4738-2400.50ca40e6b1.webp 2400w","j":"/assets/c/knight-img-4738-jpg.e46c01ebb2.jpg","full":"/assets/c/knight-img-4738-2400.50ca40e6b1.webp","b":"data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAQCdASoNABAABYCAJQAAjoAA/sfl//Eqw2RdbqX95jvAjt4xUMyk64lnHrD8wwYknGoXxHPzByKp16uDW+kbRoqRNmq7Vy15vssT+psErisMyiFOm75wIAA="},{"s":"knight-img-4766","t":"noir","a":"Based Knight, finished still","k":"knight","w":2400,"h":3049,"av":"/assets/c/knight-img-4766-480.bb3a014bd2.avif 480w, /assets/c/knight-img-4766-800.260e276e94.avif 800w, /assets/c/knight-img-4766-1200.00a8392673.avif 1200w, /assets/c/knight-img-4766-1600.db49d80428.avif 1600w","wv":"/assets/c/knight-img-4766-480.1ec168dc68.webp 480w, /assets/c/knight-img-4766-800.234f45d39a.webp 800w, /assets/c/knight-img-4766-1200.172395ed6d.webp 1200w, /assets/c/knight-img-4766-1600.f0e5df28cb.webp 1600w, /assets/c/knight-img-4766-2400.4addd5158d.webp 2400w","j":"/assets/c/knight-img-4766-jpg.ad371bb90e.jpg","full":"/assets/c/knight-img-4766-2400.4addd5158d.webp","b":"data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAQCdASoNABAABYCAJZgABHQAAP7bD1Vz6m+zf3v+cR/G3rMaHWjGkTZBreRI+Axe4xN9TrKgLrEva/s3sxrqs8dKn3mLzoj76meBvUTZxrW97WXgAA=="},{"s":"mystic-orb-50","t":"noir","a":"Mystic Orb #50","k":"orb","w":2400,"h":1958,"av":"/assets/c/mystic-orb-50-480.588befbc9f.avif 480w, /assets/c/mystic-orb-50-800.1d6c9724a5.avif 800w, /assets/c/mystic-orb-50-1200.7f698c0b9e.avif 1200w, /assets/c/mystic-orb-50-1600.63378ba48a.avif 1600w","wv":"/assets/c/mystic-orb-50-480.ff5263ccf2.webp 480w, /assets/c/mystic-orb-50-800.148785d215.webp 800w, /assets/c/mystic-orb-50-1200.2ad57450ac.webp 1200w, /assets/c/mystic-orb-50-1600.6323df72c1.webp 1600w, /assets/c/mystic-orb-50-2400.39fa4b8ba0.webp 2400w","j":"/assets/c/mystic-orb-50-jpg.2a31ac6d55.jpg","full":"/assets/c/mystic-orb-50-2400.39fa4b8ba0.webp","b":"data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAQCdASoQAA0ABYCAJbAABP2AAP7h/n6O/8sdJ/yTw7/JvYjysqtAMugxnCYaMDUwXfYT4my9jMdeObGnIK2PT5enPoirk2mfBsB/OvtAAA=="},{"s":"orb-img-2989","t":"noir","a":"Mystic Orb, finished still","k":"orb","w":2400,"h":1345,"av":"/assets/c/orb-img-2989-480.6184d242bb.avif 480w, /assets/c/orb-img-2989-800.a3c7e6aead.avif 800w, /assets/c/orb-img-2989-1200.8895f07f12.avif 1200w, /assets/c/orb-img-2989-1600.297db5c659.avif 1600w","wv":"/assets/c/orb-img-2989-480.8a32d4a36b.webp 480w, /assets/c/orb-img-2989-800.6ed030f3dc.webp 800w, /assets/c/orb-img-2989-1200.b10217ae31.webp 1200w, /assets/c/orb-img-2989-1600.12ffd7421c.webp 1600w, /assets/c/orb-img-2989-2400.d6087d7ca2.webp 2400w","j":"/assets/c/orb-img-2989-jpg.c55e390bee.jpg","full":"/assets/c/orb-img-2989-2400.d6087d7ca2.webp","b":"data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAQCdASoQAAkABYCAJYwABHQAAP7pD/ul//9gDev+mX4/Isaymptc5+B4X7vmE65ETsdEL+6s06bqcfFasU8DPSt84QDGNo60yh5thk+AAA=="},{"s":"orb-img-3222","t":"noir","a":"Mystic Orb, finished still","k":"orb","w":2400,"h":1345,"av":"/assets/c/orb-img-3222-480.325cfc6cc5.avif 480w, /assets/c/orb-img-3222-800.b246227967.avif 800w, /assets/c/orb-img-3222-1200.23fe847c8c.avif 1200w, /assets/c/orb-img-3222-1600.1426cf4462.avif 1600w","wv":"/assets/c/orb-img-3222-480.c619897877.webp 480w, /assets/c/orb-img-3222-800.3da7f17ba1.webp 800w, /assets/c/orb-img-3222-1200.947a4f90a6.webp 1200w, /assets/c/orb-img-3222-1600.e77ecf750f.webp 1600w, /assets/c/orb-img-3222-2400.717fde3473.webp 2400w","j":"/assets/c/orb-img-3222-jpg.3c42455dff.jpg","full":"/assets/c/orb-img-3222-2400.717fde3473.webp","b":"data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAwAQCdASoQAAkABYCAJQAAjoAA/u2mmzzQPFtMnffG0FsNAvQz4mIjfCOOunzeEFBUWv71dhWAAA=="},{"s":"orb-img-3223","t":"noir","a":"Mystic Orb, finished still","k":"orb","w":2400,"h":1345,"av":"/assets/c/orb-img-3223-480.22c22024e0.avif 480w, /assets/c/orb-img-3223-800.0f0fc7dc59.avif 800w, /assets/c/orb-img-3223-1200.58367f1697.avif 1200w, /assets/c/orb-img-3223-1600.79f73f3988.avif 1600w","wv":"/assets/c/orb-img-3223-480.c31b494641.webp 480w, /assets/c/orb-img-3223-800.58ef41d0bf.webp 800w, /assets/c/orb-img-3223-1200.eb8ec6a957.webp 1200w, /assets/c/orb-img-3223-1600.06e6023489.webp 1600w, /assets/c/orb-img-3223-2400.a22f369598.webp 2400w","j":"/assets/c/orb-img-3223-jpg.8a2f4c94b7.jpg","full":"/assets/c/orb-img-3223-2400.a22f369598.webp","b":"data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAQCdASoQAAkABYCAJQAAn7AA/oCP8V64f+cNj/HIWH/zknZuRP7Zsl5RfLelu1zI59MC85xNWw4hLbTsnwAA"},{"s":"mystic-orb-35","t":"noir","a":"Mystic Orb #35","k":"orb","w":2400,"h":1958,"av":"/assets/c/mystic-orb-35-480.aeb95f331e.avif 480w, /assets/c/mystic-orb-35-800.5ca8414f93.avif 800w, /assets/c/mystic-orb-35-1200.b90b30667d.avif 1200w, /assets/c/mystic-orb-35-1600.56a75a5883.avif 1600w","wv":"/assets/c/mystic-orb-35-480.4b2ed79580.webp 480w, /assets/c/mystic-orb-35-800.9327d752b8.webp 800w, /assets/c/mystic-orb-35-1200.d10eeab98d.webp 1200w, /assets/c/mystic-orb-35-1600.d44e513284.webp 1600w, /assets/c/mystic-orb-35-2400.f45e0ed578.webp 2400w","j":"/assets/c/mystic-orb-35-jpg.3921441785.jpg","full":"/assets/c/mystic-orb-35-2400.f45e0ed578.webp","b":"data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQAQCdASoQAA0ABYCAJbAABP2AAP7h/nns/iFZ5Nacy4eYGHng6zEqWr9AEWrBTgqqiZEanXv4uKAS/yYRezENS727S/+H0AA="},{"s":"mystic-orb-55","t":"noir","a":"Mystic Orb #55","k":"orb","w":2400,"h":1946,"av":"/assets/c/mystic-orb-55-480.7fd78da48b.avif 480w, /assets/c/mystic-orb-55-800.8af34e6aa2.avif 800w, /assets/c/mystic-orb-55-1200.4aab28a3bf.avif 1200w, /assets/c/mystic-orb-55-1600.b6b3f23754.avif 1600w","wv":"/assets/c/mystic-orb-55-480.5fffc01663.webp 480w, /assets/c/mystic-orb-55-800.8701b2fef1.webp 800w, /assets/c/mystic-orb-55-1200.e781dbe6b9.webp 1200w, /assets/c/mystic-orb-55-1600.03082391fd.webp 1600w, /assets/c/mystic-orb-55-2400.6b1eefb3a0.webp 2400w","j":"/assets/c/mystic-orb-55-jpg.d49466d682.jpg","full":"/assets/c/mystic-orb-55-2400.6b1eefb3a0.webp","b":"data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQAQCdASoQAA0ABYCAJbAABHQAAP7aulGU38h5pV8Xwbp2QywWbJH/F5jcmvfVjTmw3wrpvqmpiGxIUmSouux5DlYNrRIzX/IJkN9B9HlujI9nsvvt+aDYAAA="}];
+  var films = [{"s":"mystic-orb-46-animation","t":"lagoon","title":"Mystic Orb #46","src":"https://ipfs.transientusercontent.xyz/ipfs/bafybeibw47vtxkz3qjng6uwzgywy7x36j3ledqakhcp7fubzxjfgj2c53q/media","poster":"https://ipfs.transientusercontent.xyz/ipfs/bafybeibw47vtxkz3qjng6uwzgywy7x36j3ledqakhcp7fubzxjfgj2c53q/thumbnail","w":2648,"h":2160},{"s":"mystic-orb-49-animation","t":"lagoon","title":"Mystic Orb #49","src":"https://ipfs.transientusercontent.xyz/ipfs/bafybeifj7lux3om3qisj3m6odbenmyi5tsx6pthotetqi7wmbzitgaefju/media","poster":"https://ipfs.transientusercontent.xyz/ipfs/bafybeifj7lux3om3qisj3m6odbenmyi5tsx6pthotetqi7wmbzitgaefju/thumbnail","w":2648,"h":2160},{"s":"mystic-orb-54-animation","t":"lagoon","title":"Mystic Orb #54","src":"https://ipfs.transientusercontent.xyz/ipfs/bafybeiamn5asdj7wgoi6gwcpjjqvjgdmoqfpmxtxb3oh4s3y3sads4qqaa/media","poster":"https://ipfs.transientusercontent.xyz/ipfs/bafybeiamn5asdj7wgoi6gwcpjjqvjgdmoqfpmxtxb3oh4s3y3sads4qqaa/thumbnail","w":2648,"h":2160},{"s":"mystic-orb-43-animation","t":"aureole","title":"Mystic Orb #43","src":"https://ipfs.transientusercontent.xyz/ipfs/bafybeibubajpptcto6ibiftcs2cojff7jdrshve2g4rhg5zuwv4bsfe7tu/media","poster":"https://ipfs.transientusercontent.xyz/ipfs/bafybeibubajpptcto6ibiftcs2cojff7jdrshve2g4rhg5zuwv4bsfe7tu/thumbnail","w":2648,"h":2160},{"s":"aurelion-celestial-knight-5-animation","t":"aureole","title":"Aurelion • Celestial Knight #5","src":"https://ipfs.transientusercontent.xyz/ipfs/bafybeigy3bpit3zuaj2putgfuetfohfns2yttrghi3by4qfi3zj36s6sh4/media","poster":"https://ipfs.transientusercontent.xyz/ipfs/bafybeigy3bpit3zuaj2putgfuetfohfns2yttrghi3by4qfi3zj36s6sh4/thumbnail","w":2160,"h":2880},{"s":"slowfreeze-celestial-knight-7-animation","t":"aureole","title":"Slowfreeze • Celestial Knight #7","src":"https://ipfs.transientusercontent.xyz/ipfs/bafybeiafffpflyo7nhpzwwkupcah6i5bbkqvyhx3vr3zukgxulx4hrbvxm/media","poster":"https://ipfs.transientusercontent.xyz/ipfs/bafybeiafffpflyo7nhpzwwkupcah6i5bbkqvyhx3vr3zukgxulx4hrbvxm/thumbnail","w":2880,"h":2160},{"s":"mystic-orb-50-animation","t":"noir","title":"Mystic Orb #50","src":"https://ipfs.transientusercontent.xyz/ipfs/bafybeiawh3rmfhqaobwjxgp6wtt4leo547eesrhn25c5rpsf6y67vy4vq4/media","poster":"https://ipfs.transientusercontent.xyz/ipfs/bafybeiawh3rmfhqaobwjxgp6wtt4leo547eesrhn25c5rpsf6y67vy4vq4/thumbnail","w":2648,"h":2160},{"s":"mystic-orb-55-animation","t":"noir","title":"Mystic Orb #55","src":"https://ipfs.transientusercontent.xyz/ipfs/bafybeiayaicnwe2avmwyrb3jv6vwovkrttef2dfipiy3rubnw6iknoabrm/media","poster":"https://ipfs.transientusercontent.xyz/ipfs/bafybeiayaicnwe2avmwyrb3jv6vwovkrttef2dfipiy3rubnw6iknoabrm/thumbnail","w":2664,"h":2160},{"s":"dravion-dragon-knight-1-animation","t":"noir","title":"Dravion • Dragon Knight #1","src":"https://ipfs.transientusercontent.xyz/ipfs/bafybeif6ge3dcqgbfwncxil3uxzh6mwtmuwo7duwk45agi34cr6wmeqdhq/media","poster":"https://ipfs.transientusercontent.xyz/ipfs/bafybeif6ge3dcqgbfwncxil3uxzh6mwtmuwo7duwk45agi34cr6wmeqdhq/thumbnail","w":2160,"h":2880}];
+  var ART = "https://circularsurrealism.com";
+  var HERO_SIZES = "(max-width: 700px) 42vw, 62vw";
+  var THEMES = ["lagoon", "aureole", "noir"];
+  var ORB = { lagoon: "mystic-orb-46", aureole: "mystic-orb-43", noir: "mystic-orb-50" };
+  var root = document.documentElement;
+  var page = root.getAttribute("data-page") || "home";
+  var params;
+  try { params = new URLSearchParams(location.search); } catch (e) { params = { get: function () { return null; } }; }
+
+  function storeGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function find(list, slug) {
+    for (var i = 0; i < list.length; i++) if (list[i].s === slug) return list[i];
+    return null;
+  }
+  function pool(theme) {
+    var out = [];
+    for (var i = 0; i < pieces.length; i++) if (pieces[i].t === theme) out.push(pieces[i]);
+    return out;
+  }
+  function themeFilms(theme) {
+    var out = [];
+    for (var i = 0; i < films.length; i++) if (films[i].t === theme) out.push(films[i]);
+    return out;
+  }
+  function hash(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function pickSaved(list, key) {
+    var saved = storeGet(key);
+    var hit = saved ? find(list, saved) : null;
+    if (hit) return hit;
+    if (!list.length) return null;
+    var item = list[Math.floor(Math.random() * list.length)];
+    storeSet(key, item.s);
+    return item;
+  }
+  function picture(p, o) {
+    if (!p) return "";
+    o = o || {};
+    var sizes = o.sizes || "(max-width: 800px) 100vw, 62vw";
+    var lazy = o.eager ? ' fetchpriority="high" decoding="sync"' : ' loading="lazy" decoding="async"';
+    var cls = o.cls ? ' class="' + o.cls + '"' : "";
+    var vt = o.vt ? ' style="view-transition-name:guide-cover"' : "";
+    var alt = esc(o.alt != null ? o.alt : p.a);
+    return '<picture><source type="image/avif" srcset="' + p.av + '" sizes="' + sizes + '">'
+      + '<source type="image/webp" srcset="' + p.wv + '" sizes="' + sizes + '">'
+      + '<img' + cls + ' src="' + p.j + '" alt="' + alt + '" width="' + p.w + '" height="' + p.h + '"' + lazy + vt + '></picture>';
+  }
+  function caption(p) {
+    return '<figcaption>' + esc(p.a) + ' · <a href="' + ART + '">On the site</a></figcaption>';
+  }
+  function filmVisual(f) {
+    if (!f) return "";
+    return '<div class="film-visual" style="aspect-ratio:' + f.w + ' / ' + f.h + '">'
+      + '<img class="film-poster" alt="' + esc(f.title) + '" width="' + f.w + '" height="' + f.h + '" decoding="async" loading="lazy" src="' + f.poster + '">'
+      + '<video class="film-video" muted playsinline preload="none"></video></div>';
+  }
+  function filmStage(f) {
+    if (!f) return "";
+    return filmVisual(f)
+      + '<div class="film-copy"><p class="eyebrow">From the collection</p><h2 class="film-title">' + esc(f.title) + '</h2>'
+      + '<p class="film-links"><a class="film-link" href="' + f.src + '">Watch the mint</a> · <a href="' + ART + '">On the site</a></p>'
+      + '<button type="button" class="film-toggle" aria-pressed="false">Play</button></div>';
+  }
+  function thumbs(list) {
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      html += '<li><button type="button" class="thumb" data-loupe data-src="' + p.full + '" data-alt="' + esc(p.a) + '">'
+        + picture(p, { sizes: "160px", alt: p.a }).replace(' loading="lazy"', ' loading="lazy"')
+        + '</button><a href="' + ART + '">On the site</a></li>';
+    }
+    return html;
+  }
+
+  var reduce = false;
+  var lite = false;
+  try {
+    reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var conn = navigator.connection || {};
+    lite = (navigator.hardwareConcurrency || 8) <= 4 || !!conn.saveData
+      || conn.effectiveType === "2g" || conn.effectiveType === "slow-2g" || conn.effectiveType === "3g"
+      || matchMedia("(prefers-reduced-data: reduce)").matches;
+  } catch (e) {}
+  if (reduce) root.classList.add("is-still", "is-open");
+  if (lite) root.classList.add("is-lite");
+
+  var theme = "aureole";
+  var asked = params.get("theme");
+  if (THEMES.indexOf(asked) >= 0) {
+    theme = asked;
+    storeSet("sfb-theme", theme);
+  } else {
+    var savedTheme = storeGet("sfb-theme");
+    if (THEMES.indexOf(savedTheme) >= 0) theme = savedTheme;
+    else {
+      theme = THEMES[Math.floor(Math.random() * THEMES.length)];
+      storeSet("sfb-theme", theme);
+    }
+  }
+
+  var filmRoll = false;
+  if (params.get("film") === "0" || params.get("hero")) filmRoll = false;
+  else if (params.get("film") === "1") filmRoll = true;
+  else if (storeGet("sfb-film") === "1") filmRoll = true;
+  else if (storeGet("sfb-film") === "0") filmRoll = false;
+  else {
+    filmRoll = Math.random() < 0.34;
+    storeSet("sfb-film", filmRoll ? "1" : "0");
+  }
+
+  function chooseHero(next) {
+    var forced = params.get("hero");
+    if (forced && find(pieces, forced)) return find(pieces, forced);
+    return pickSaved(pool(next), "sfb-hero-" + next) || pieces[0];
+  }
+  function chooseMoments(next, hero) {
+    var list = pool(next).filter(function (p) { return !hero || p.s !== hero.s; });
+    var saved = storeGet("sfb-moments-" + next);
+    if (saved) {
+      var ids = saved.split(",");
+      var found = [];
+      for (var i = 0; i < ids.length; i++) {
+        var hit = find(list, ids[i]);
+        if (hit) found.push(hit);
+      }
+      if (found.length >= 2) return found.slice(0, 2);
+    }
+    var copy = list.slice();
+    for (var j = copy.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = copy[j]; copy[j] = copy[k]; copy[k] = tmp;
+    }
+    var picked = copy.slice(0, 2);
+    storeSet("sfb-moments-" + next, picked.map(function (p) { return p.s; }).join(","));
+    return picked;
+  }
+  function chooseThumbs(next) {
+    var saved = storeGet("sfb-thumbs-" + next);
+    var list = pool(next);
+    if (saved) {
+      var ids = saved.split(",");
+      var found = [];
+      for (var i = 0; i < ids.length; i++) {
+        var hit = find(list, ids[i]);
+        if (hit) found.push(hit);
+      }
+      if (found.length >= 6) return found.slice(0, 6);
+    }
+    var copy = list.slice();
+    for (var j = copy.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var tmp = copy[j]; copy[j] = copy[k]; copy[k] = tmp;
+    }
+    var picked = copy.slice(0, 6);
+    storeSet("sfb-thumbs-" + next, picked.map(function (p) { return p.s; }).join(","));
+    return picked;
+  }
+  function chooseNamed(list, key) {
+    return pickSaved(list, key);
+  }
+  function otherFilm(list, avoid) {
+    for (var i = 0; i < list.length; i++) if (!avoid || list[i].s !== avoid.s) return list[i];
+    return list[0] || null;
+  }
+
+  function apply(next, live) {
+    theme = next;
+    root.setAttribute("data-theme", theme);
+    root.setAttribute("data-opening", theme);
+    storeSet("sfb-theme", theme);
+    var hero = chooseHero(theme);
+    var moments = chooseMoments(theme, hero);
+    var strip = chooseThumbs(theme);
+    var filmsHere = themeFilms(theme);
+    var momentFilm = chooseNamed(filmsHere, "sfb-film-moment-" + theme);
+    var heroFilm = otherFilm(filmsHere, momentFilm);
+    if (heroFilm && momentFilm && heroFilm.s === momentFilm.s) heroFilm = otherFilm(filmsHere, momentFilm);
+    var useHeroFilm = filmRoll && !lite && !reduce && page === "home";
+    if (useHeroFilm) root.setAttribute("data-hero-film", "1");
+    else root.removeAttribute("data-hero-film");
+
+    window.__heroHTML = picture(hero, { sizes: HERO_SIZES, eager: true, cls: "hero-still" });
+    window.__heroName = hero ? hero.a : "";
+    window.__momentHTML = [picture(moments[0], { sizes: "(max-width: 800px) 100vw, 1200px" }) + (moments[0] ? caption(moments[0]) : ""),
+      picture(moments[1], { sizes: "(max-width: 800px) 100vw, 1200px" }) + (moments[1] ? caption(moments[1]) : "")];
+    window.__filmStageHTML = filmStage(momentFilm);
+    window.__thumbsHTML = thumbs(strip);
+    window.__heroFilm = useHeroFilm ? heroFilm : null;
+    window.__filmChoice = momentFilm;
+    window.__pieces = pieces;
+    window.__films = films;
+
+    if (hero) {
+      root.style.setProperty("--hero-ar", hero.w + " / " + hero.h);
+      if (hero.b) root.style.setProperty("--hero-blur", 'url("' + hero.b + '")');
+    }
+    if (page === "home" && hero && !live) {
+      document.write('<link rel="preload" as="image" type="image/avif" imagesrcset="' + hero.av + '" imagesizes="' + HERO_SIZES + '" fetchpriority="high">');
+    }
+
+    var list = pool(theme);
+    var chapter = list[hash(location.pathname + "|chapter") % list.length];
+    var endStill = list[hash(location.pathname + "|end") % list.length];
+    if (endStill && chapter && endStill.s === chapter.s && list.length > 1) {
+      endStill = list[(hash(location.pathname + "|end") + 1) % list.length];
+    }
+    var endFilm = filmsHere[hash(location.pathname + "|endfilm") % Math.max(filmsHere.length, 1)] || null;
+    if (momentFilm && endFilm && endFilm.s === momentFilm.s) endFilm = otherFilm(filmsHere, momentFilm);
+    window.__chapterHTML = picture(chapter, { sizes: "(max-width: 820px) 100vw, 820px" }) + (chapter ? caption(chapter) : "");
+    if (root.getAttribute("data-end") === "film" && endFilm) {
+      window.__endHTML = filmVisual(endFilm) + '<figcaption>' + esc(endFilm.title) + ' · <a href="' + endFilm.src + '">Watch the mint</a> · <a href="' + ART + '">On the site</a></figcaption>';
+      window.__articleFilm = endFilm;
+    } else {
+      window.__endHTML = picture(endStill, { sizes: "(max-width: 820px) 100vw, 820px" }) + (endStill ? caption(endStill) : "");
+      window.__articleFilm = null;
+    }
+    var orb = find(pieces, ORB[theme]) || pool(theme).filter(function (p) { return p.k === "orb"; })[0];
+    window.__orbHTML = picture(orb, { sizes: "(max-width: 800px) 100vw, 640px" }) + (orb ? caption(orb) : "");
+    var cardPiece = list[hash("card|" + theme) % list.length];
+    window.__cardFallback = picture(cardPiece, { sizes: "(max-width: 720px) 100vw, 380px" });
+
+    if (live) {
+      var map = {
+        "hero-shift": window.__heroHTML,
+        "moment-0": window.__momentHTML[0],
+        "moment-1": window.__momentHTML[1],
+        "film-stage": window.__filmStageHTML,
+        "strip-row": window.__thumbsHTML,
+        "chapter": window.__chapterHTML,
+        "end-piece": window.__endHTML,
+        "lone-orb": window.__orbHTML
+      };
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && map[id]) el.innerHTML = map[id];
+      });
+      var name = document.getElementById("hero-piece");
+      if (name) name.textContent = window.__heroName || "";
+      markThemes();
+      document.dispatchEvent(new Event("sfb-theme"));
+    }
+  }
+
+  function markThemes() {
+    var buttons = document.querySelectorAll("[data-theme-set]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-theme-set") === theme ? "true" : "false");
+    }
+  }
+  window.__markThemes = markThemes;
+  window.__retile = function (next) {
+    if (THEMES.indexOf(next) < 0) return;
+    apply(next, true);
+  };
+  apply(theme, false);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap">
-<a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14.25" stroke="currentColor" stroke-width="0.75"></circle><circle cx="16" cy="16" r="9.5" stroke="currentColor" stroke-width="0.75" opacity="0.7"></circle><circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="0.9"></circle><circle cx="16" cy="16" r="1.4" fill="currentColor"></circle></svg><span><span class="wordmark">Slowfreeze Builds</span></span></a>
-<nav><a href="/">Articles</a><a href="https://circularsurrealism.com" rel="noopener">The site</a></nav>
-</div></header>
-<main id="main" class="wrap article">
+<div class="atmosphere-field" aria-hidden="true"></div>
+<div class="opening" aria-hidden="true"><div class="opening-wash"></div><div class="opening-mark"><div class="opening-ring"></div><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14.25" stroke="currentColor" stroke-width="0.75"></circle><circle cx="16" cy="16" r="9.5" stroke="currentColor" stroke-width="0.75" opacity="0.7"></circle><circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="0.9"></circle><circle cx="16" cy="16" r="1.4" fill="currentColor"></circle></svg></div></div>
+<header class="site-header">
+<div class="progress" id="progress"></div>
+<div class="bar wrap">
+<a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14.25" stroke="currentColor" stroke-width="0.75"></circle><circle cx="16" cy="16" r="9.5" stroke="currentColor" stroke-width="0.75" opacity="0.7"></circle><circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="0.9"></circle><circle cx="16" cy="16" r="1.4" fill="currentColor"></circle></svg><span class="wordmark">Slowfreeze Builds</span></a>
+<div class="nav-tools">
+<p class="visit-counter" id="visit-counter" aria-hidden="true" aria-live="polite"><span class="vc-count"></span> <span class="vc-label"></span></p>
+<div class="nav-pop" id="nav-pop">
+<nav class="nav" aria-label="Primary"><a href="/">Articles</a><a href="https://circularsurrealism.com" rel="noopener">The site</a></nav>
+<div class="themes" role="group" aria-label="Theme">
+<button type="button" data-theme-set="lagoon" aria-pressed="false">Lagoon</button>
+<button type="button" data-theme-set="aureole" aria-pressed="false">Aureole</button>
+<button type="button" data-theme-set="noir" aria-pressed="false">Noir</button>
+</div>
+<button type="button" class="icon-btn" id="search-open">Search</button>
+<button type="button" class="icon-btn" id="sound-toggle" aria-pressed="false">Sound off</button>
+</div>
+<button type="button" class="icon-btn nav-menu" id="nav-menu" aria-expanded="false" aria-controls="nav-pop">Menu</button>
+</div>
+</div>
+<div class="bar-hair" data-park aria-hidden="true"></div>
+</header>
+<main id="main" class="article"><div class="wrap">
 <p class="eyebrow"><a href="/">Slowfreeze Builds</a> · Case study: circularsurrealism.com</p>
 <h1>How much does it cost to build a website with AI? The real bill behind a 400+ prompt artist site</h1>
 <p class="dek">How much does it cost to build a website with AI? About $100 with a subscription, about $400 to $500 without, versus Grok Build&#x27;s estimate to hire it out.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#how-much-did-this-ai-built-website-actually-cost">How much did this AI-built website actually cost?</a></li><li><a href="#how-much-would-it-cost-to-hire-someone-to-build-it">How much would it cost to hire someone to build it?</a></li><li><a href="#why-is-the-estimate-so-much-higher-than-the-bill">Why is the estimate so much higher than the bill?</a></li><li><a href="#how-much-does-an-artist-website-cost-really">How much does an artist website cost, really?</a></li><li><a href="#how-do-you-keep-the-cost-of-building-with-ai-down">How do you keep the cost of building with AI down?</a></li><li><a href="#should-you-hire-or-build-it-yourself">Should you hire, or build it yourself?</a></li><li><a href="#faq">FAQ</a></li><li><a href="#go-further">Go further</a></li></ol></details>
 <div class="prose">
 <p>Most answers to "how much does it cost to build a website with AI" are either a pricing page or a guess. This one is a real bill, from one real site.</p>
 <aside class="tier-bar" aria-label="The guides"><span class="tb-label">The guides</span><a class="tb-item tb-main" href="https://slowfreezebuilds.gumroad.com/l/sjvavd?offer_code=FOUNDING50" rel="noopener">The House Guide <b>$29 <s>$39</s></b></a><a class="tb-item" href="https://slowfreezebuilds.gumroad.com/l/kslwf" rel="noopener">Quick Start <b>$19</b></a><a class="tb-item" href="https://slowfreezebuilds.gumroad.com/l/svpmd" rel="noopener">Checklist <b>Free</b></a><a class="tb-more" href="#guides">Compare &darr;</a><span class="tb-founding">$29 founding price for the first 50 buyers, code FOUNDING50</span></aside>
 
 <p><a href="https://circularsurrealism.com" rel="noopener">circularsurrealism.com</a> is an AI artist's museum-style site: 440+ works in 27 collections, with live sales data, a print shop, wallet connect, deep zoom and themes. Slowfreeze vibe coded it in Grok Build, in one long conversation: 400+ prompts from 27 August to 23 October 2026. Here is what it cost, what Grok Build estimated it would cost to hire out, and what those numbers do and don't mean.</p>
-<figure><img src="/assets/img/timeline-8-weeks-1600.webp" srcset="/assets/img/timeline-8-weeks-900.webp 900w, /assets/img/timeline-8-weeks-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 820px" width="1600" height="809" alt="The 8-week build timeline, 27 August to 23 October" decoding="async"><figcaption>The 8-week build timeline, 27 August to 23 October</figcaption></figure>
+<figure><picture><source type="image/avif" srcset="/assets/img/timeline-8-weeks-480.5d3745ae40.avif 480w, /assets/img/timeline-8-weeks-800.e85b1ac8fd.avif 800w, /assets/img/timeline-8-weeks-1200.a36e3b50b0.avif 1200w, /assets/img/timeline-8-weeks-1600.5c25c1f9ce.avif 1600w, /assets/img/timeline-8-weeks-2552.e8cc60cc68.avif 2552w" sizes="(max-width: 820px) 100vw, 820px"><source type="image/webp" srcset="/assets/img/timeline-8-weeks-480.216d4f1909.webp 480w, /assets/img/timeline-8-weeks-800.8e9e25f02e.webp 800w, /assets/img/timeline-8-weeks-1200.eba96c63e2.webp 1200w, /assets/img/timeline-8-weeks-1600.12f173bbcf.webp 1600w, /assets/img/timeline-8-weeks-2552.41ab3cf502.webp 2552w" sizes="(max-width: 820px) 100vw, 820px"><img src="/assets/img/timeline-8-weeks-jpg.3ff4b40095.jpg" alt="The 8-week build timeline, 27 August to 23 October" width="2552" height="1290" fetchpriority="high" decoding="auto" style="view-transition-name:guide-cover"></picture><figcaption>The 8-week build timeline, 27 August to 23 October</figcaption></figure>
 <h2 id="how-much-did-this-ai-built-website-actually-cost">How much did this AI-built website actually cost?</h2>
 <ul>
 <li><strong>With a subscription: about $100.</strong> That is what was actually paid: the $11-a-month X plan the artist was already paying for at the time, plus at least $75 in credit packs.</li>
@@ -91,7 +536,7 @@
 <blockquote>
 <p>"An agent types the code. Someone still has to know what the museum is supposed to be."</p>
 </blockquote>
-<figure><img src="/assets/img/effort-prompts-1600.webp" srcset="/assets/img/effort-prompts-900.webp 900w, /assets/img/effort-prompts-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 820px" width="1600" height="1010" alt="Prompts and active days for each feature of the build" decoding="async" loading="lazy"><figcaption>Prompts and active days for each feature of the build</figcaption></figure>
+<figure><picture><source type="image/avif" srcset="/assets/img/effort-prompts-480.d5c2891c55.avif 480w, /assets/img/effort-prompts-800.075bcbe5cd.avif 800w, /assets/img/effort-prompts-1200.3ee2bcbbc1.avif 1200w, /assets/img/effort-prompts-1600.a59a04488d.avif 1600w, /assets/img/effort-prompts-2440.63945e4b02.avif 2440w" sizes="(max-width: 820px) 100vw, 820px"><source type="image/webp" srcset="/assets/img/effort-prompts-480.ec966474db.webp 480w, /assets/img/effort-prompts-800.33bc5139fc.webp 800w, /assets/img/effort-prompts-1200.9c837a2c33.webp 1200w, /assets/img/effort-prompts-1600.e02079511a.webp 1600w, /assets/img/effort-prompts-2440.ce908dd7f4.webp 2440w" sizes="(max-width: 820px) 100vw, 820px"><img src="/assets/img/effort-prompts-jpg.45c09224eb.jpg" alt="Prompts and active days for each feature of the build" width="2440" height="1540" loading="lazy" decoding="async"></picture><figcaption>Prompts and active days for each feature of the build</figcaption></figure>
 <h2 id="how-much-does-an-artist-website-cost-really">How much does an artist website cost, really?</h2>
 <p>It depends on what you count. These numbers leave out a few things, on purpose:</p>
 <ul>
@@ -101,6 +546,7 @@
 <li><strong>The subscription did a lot of the work.</strong> Without it, the artist's own estimate is about $400 to $500.</li>
 </ul>
 <p>So the takeaway isn't "a $100 website". It's that the cost moved: from paying someone for the work, to doing the deciding yourself, with the AI doing the typing.</p>
+<figure class="chapter dock" id="chapter"><script>document.write(window.__chapterHTML||"")</script></figure>
 <h2 id="how-do-you-keep-the-cost-of-building-with-ai-down">How do you keep the cost of building with AI down?</h2>
 <p>The build that produced these numbers also produced the lessons for spending less on the next one:</p>
 <ul>
@@ -111,7 +557,7 @@
 <h2 id="should-you-hire-or-build-it-yourself">Should you hire, or build it yourself?</h2>
 <p>A studio is sometimes worth it. If your time is worth more than the gap, or you don't want to sit with a preview for weeks, hiring is a real option.</p>
 <p>But if you have the material and the patience, and you know what your site is supposed to be, you can get very far yourself. The case-study site was built by an AI artist, not a developer, by describing what he wanted, looking at the preview, and saying what was wrong.</p>
-<h2 id="faq">FAQ</h2>
+<details class="fold"><summary><h2 id="faq">FAQ</h2></summary>
 <h3 id="how-much-does-it-cost-to-build-a-website-with-ai">How much does it cost to build a website with AI?</h3>
 <p>For this 400+ prompt artist site: about $100 with a subscription the artist already had (the $11-a-month X plan plus at least $75 in credit packs), and about $400 to $500 without one, by the artist's own estimate.</p>
 <h3 id="how-much-would-a-studio-charge-for-the-same-site">How much would a studio charge for the same site?</h3>
@@ -120,23 +566,42 @@
 <p>No coding experience necessary. The case-study site was vibe coded by its artist in Grok Build.</p>
 <h3 id="does-the-price-include-my-time">Does the price include my time?</h3>
 <p>No. None of these numbers put a price on your own time.</p>
-<h2 id="go-further">Go further</h2>
+</details><h2 id="go-further">Go further</h2>
 <p>The whole build, and the habits that keep the credit bill down, are written up in <strong>The House Guide</strong>. <strong>Quick Start</strong> covers planning, performance and publishing.</p>
 <section class="tiers" id="guides" aria-labelledby="guides-h"><p class="tiers-eyebrow">The guides</p><h2 class="tiers-h" id="guides-h">Build your own high-end site with AI</h2><div class="tier-grid"><div class="tier featured"><div class="tier-top"><h3 class="tier-name">The House Guide</h3><span class="tier-badge">Most complete</span></div><p class="tier-price"><span class="now">$29</span><s class="was" aria-label="regular price $39">$39</s></p><p class="tier-founding">$29 founding price for the first 50 buyers, code FOUNDING50</p><ul class="tier-points"><li>21 modules, 115 written lessons</li><li>152-page PDF + EPUB</li><li>Deep dives: live data, live counters, catalog and shop, performance, deep zoom, hero and search, gallery, themes and UI</li><li>Prompt library (22 prompts), troubleshooting playbook, build diary</li><li>14-day refund</li></ul><a class="tier-btn primary" href="https://slowfreezebuilds.gumroad.com/l/sjvavd?offer_code=FOUNDING50" rel="noopener">Get The House Guide</a></div><div class="tier-pair"><div class="tier"><div class="tier-top"><h3 class="tier-name">Quick Start</h3></div><p class="tier-price"><span class="now">$19</span></p><ul class="tier-points"><li>7 modules, 41 written lessons</li><li>61-page PDF + EPUB</li><li>Planning and content, the full performance module, publish, domain, backup, launch review</li><li>Prompt library (22 prompts)</li><li>14-day refund</li></ul><a class="tier-btn" href="https://slowfreezebuilds.gumroad.com/l/kslwf" rel="noopener">Get Quick Start</a></div><div class="tier"><div class="tier-top"><h3 class="tier-name">Performance Checklist</h3></div><p class="tier-price"><span class="now">Free</span></p><ul class="tier-points"><li>12-item checklist</li><li>The full 8-lesson performance module</li><li>14-page PDF</li></ul><a class="tier-btn" href="https://slowfreezebuilds.gumroad.com/l/svpmd" rel="noopener">Get the free checklist</a></div></div></div><p class="tiers-note">Written guides, no coding experience necessary, works with any AI website builder.</p></section>
 
 
 <p><em>Written with Grok. The case-study site was built with Grok Build by SpaceXSI. This article and the guides are independent and are not made, endorsed or sponsored by SpaceXSI. Grok Build's cost figures above are its estimates, not quotes.</em></p>
 </div>
+<figure class="chapter dock" id="end-piece" data-film-slot="loop"><script>document.write(window.__endHTML||"")</script></figure>
+<aside class="related"><h2>Related guides</h2><ul><li><a href="/best-ai-website-builder-for-artists/">The best AI website builder for artists? What one real AI Art build in Grok Build taught, and how Lovable, Bolt, Wix, Squarespace and Framer compare</a></li><li><a href="/auto-display-new-nft-mints-on-website/">How to auto-display new NFT mints on your website: one sync, five places, real bugs</a></li><li><a href="/make-a-website-to-sell-your-ai-art/">How to make a website to sell your AI Art: prints, 1/1s and one home for both</a></li></ul></aside>
 <aside class="author-box" aria-label="About the author">
 <p class="author-eyebrow">About the author</p>
 <p><strong>Slowfreeze</strong> is an AI artist and the creator of Circular Surrealism, making AI Art since 2022. He vibe coded <a href="https://circularsurrealism.com" rel="noopener">circularsurrealism.com</a> himself in Grok Build over about 8 weeks and 400+ prompts, and shares what that build taught him here, as Slowfreeze Builds.</p>
 <p class="author-links"><a href="https://circularsurrealism.com/about" rel="noopener">About Slowfreeze</a> · <a href="https://x.com/Slowfreeze98" rel="noopener">@Slowfreeze98 on X</a> · <a href="https://x.com/SlowfreezeBuild" rel="noopener">@SlowfreezeBuild on X</a></p>
 </aside>
-</main>
+</div></main>
 <footer class="site-footer"><div class="wrap">
 <p class="credit"><strong>Written with Grok.</strong> The case-study site, <a href="https://circularsurrealism.com" rel="noopener">circularsurrealism.com</a>, was built with Grok Build by SpaceXSI. These articles and the guides are independent and are not made, endorsed or sponsored by SpaceXSI.</p>
 <p class="small">&copy; Slowfreeze Builds · by Slowfreeze, creator of <a href="https://circularsurrealism.com" rel="noopener">Circular Surrealism</a></p>
 </div></footer>
 <a class="tier-float" href="#guides" hidden>Guides from $19</a>
-<script src="/site.js" defer></script>
+<button type="button" class="to-top" id="to-top" aria-label="Back to top"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14.25" stroke="currentColor" stroke-width="0.75"></circle><circle cx="16" cy="16" r="9.5" stroke="currentColor" stroke-width="0.75" opacity="0.7"></circle><circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="0.9"></circle><circle cx="16" cy="16" r="1.4" fill="currentColor"></circle></svg></button>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search articles">
+<div class="search-head">
+<form role="search"><input id="search-input" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
+<button type="button" class="icon-btn" id="search-close">Close</button>
+</div>
+<p class="search-empty" id="search-empty" hidden>No matches</p>
+<ul class="search-results" id="search-results"></ul>
+</dialog>
+<dialog class="lightbox" id="lightbox" aria-label="Artwork">
+<button type="button" class="lb-close" id="lb-close">Close</button>
+<div class="lb-layout"><div class="lb-stage" id="lb-stage" tabindex="0"></div><div class="lb-loupe" id="lb-loupe" hidden></div></div>
+<p class="lb-cap" id="lb-cap"></p>
+<a id="lb-site" href="https://circularsurrealism.com">On the site</a>
+</dialog>
+<div class="toast" id="toast" role="status" hidden>Link copied</div>
+<script>window.__ASSETS={"motion":"/assets/f/motion.c5c0ac8d29.js","film":"/assets/f/film.d7e80c2dd5.js","search":"/assets/f/search.6c38ab587b.js","sound":"/assets/f/sound.39875b8a13.js","loupe":"/assets/f/loupe.7a7ae475ef.js","index":"/assets/f/search.5f34076de2.json"};</script>
+<script type="module" src="/assets/f/main.15707aa4ce.js"></script>
 </body></html>
