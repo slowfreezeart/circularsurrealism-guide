@@ -7,12 +7,14 @@ Usage:  python build.py            # sync drafts, build into docs/
 Output goes to docs/ so GitHub Pages can serve "main branch, /docs folder".
 Nothing here publishes or pushes anything.
 """
-import html, json, re, shutil, sys
+import hashlib, html, json, re, shutil, sys
 from pathlib import Path
 
 import markdown
 import yaml
-from PIL import Image
+
+import hub_assets
+import hub_render
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -54,43 +56,30 @@ IMG_CACHE = {}
 
 
 def image(name):
-    """Make webp (1600w + 900w) and return (path, w, h, srcset)."""
     if name in IMG_CACHE:
         return IMG_CACHE[name]
-    src = ASSETS_SRC / name
-    if not src.exists():
+    info = hub_assets.encode_article(ASSETS_SRC / name)
+    if not info:
         warnings.append(f"missing image {name}")
-        IMG_CACHE[name] = None
-        return None
-    stem = Path(name).stem
-    (OUT / "assets" / "img").mkdir(parents=True, exist_ok=True)
-    im = Image.open(src).convert("RGB")
-    out = {}
-    for w in (900, 1600):
-        c = im.copy()
-        c.thumbnail((w, 10000), Image.LANCZOS)
-        p = OUT / "assets" / "img" / f"{stem}-{w}.webp"
-        c.save(p, "WEBP", quality=80, method=6)
-        out[w] = (f"/assets/img/{stem}-{w}.webp", c.size)
-    r = (out[1600][0], out[1600][1][0], out[1600][1][1],
-         f"{out[900][0]} 900w, {out[1600][0]} {out[1600][1][0]}w")
-    IMG_CACHE[name] = r
-    return r
+    IMG_CACHE[name] = info
+    return info
 
 
-def og_image(name, slug):
-    src = ASSETS_SRC / name
-    if not src.exists():
-        return None
-    (OUT / "assets" / "og").mkdir(parents=True, exist_ok=True)
-    W, H = 1200, 630
-    canvas = Image.new("RGB", (W, H), (13, 11, 8))
-    im = Image.open(src).convert("RGB")
-    im.thumbnail((W - 60, H - 60), Image.LANCZOS)
-    canvas.paste(im, ((W - im.width) // 2, (H - im.height) // 2))
-    p = OUT / "assets" / "og" / f"{slug}.jpg"
-    canvas.save(p, "JPEG", quality=85, optimize=True)
-    return f"{HUB}/assets/og/{slug}.jpg"
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def pretty_date(value):
+    s = str(value or "")
+    if len(s) < 10 or s[4] != "-" or s[7] != "-":
+        return ""
+    y, m, d = s[:10].split("-")
+    return f"{MONTHS[int(m) - 1]} {int(d)}, {y}"
+
+
+def stable_index(key, n):
+    if n <= 0:
+        return 0
+    return int(hashlib.sha256(key.encode()).hexdigest()[:8], 16) % n
 
 
 def fill_placeholders(s, where):
@@ -229,6 +218,7 @@ def render_body(md_text, where):
     h = markdown.markdown(md_text, extensions=["fenced_code", "tables", "toc", "attr_list", "sane_lists"],
                           extension_configs={"toc": {"permalink": False}})
     first = [True]
+    lcp = [None]
 
     def fig(m):
         alt, src = html.unescape(m.group(1)), m.group(2)
@@ -236,61 +226,18 @@ def render_body(md_text, where):
         r = image(name) if src.startswith("visuals/") else None
         if not r:
             return m.group(0)
-        path, w, hh, srcset = r
-        lazy = "" if first[0] else ' loading="lazy"'
+        eager = first[0]
         first[0] = False
-        return (f'<figure><img src="{path}" srcset="{srcset}" sizes="(max-width: 820px) 100vw, 820px" '
-                f'width="{w}" height="{hh}" alt="{html.escape(alt)}" decoding="async"{lazy}>'
-                f'<figcaption>{html.escape(alt)}</figcaption></figure>')
+        if eager:
+            lcp[0] = r
+        return hub_render.figure(r, alt, eager)
 
     h = re.sub(r'<p><img alt="([^"]*)" src="([^"]+)" ?/?></p>', fig, h)
     # external links open normally; mark outbound
     h = re.sub(r'<a href="(https?://(?!guide\.circularsurrealism\.com)[^"]+)"', r'<a href="\1" rel="noopener"', h)
     # code blocks become prompt cards
     h = h.replace("<pre><code>", '<div class="prompt"><span class="prompt-label">Prompt</span><button class="copy" type="button">Copy</button><pre><code>').replace("</code></pre>", "</code></pre></div>")
-    return place_tiers(h)
-
-
-def head(title, desc, canonical, og_img, og_type="website", extra=""):
-    e = html.escape
-    og = f'<meta property="og:image" content="{e(og_img)}">\n<meta name="twitter:image" content="{e(og_img)}">' if og_img else ""
-    return f"""<!doctype html>
-<html lang="{cfg['lang']}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(canonical)}">
-<meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="{e(cfg['site_name'])}">
-<meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{e(canonical)}">
-{og}
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{e(title)}">
-<meta name="twitter:description" content="{e(desc)}">
-<meta name="theme-color" content="#0d0b08">
-<meta name="p:domain_verify" content="8b572280ec21d7344ce35e3d0566f415"/>
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="/circular-surrealism-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600&display=swap">
-<link rel="stylesheet" href="/style.css">
-{extra}
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap">
-<a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14.25" stroke="currentColor" stroke-width="0.75"></circle><circle cx="16" cy="16" r="9.5" stroke="currentColor" stroke-width="0.75" opacity="0.7"></circle><circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="0.9"></circle><circle cx="16" cy="16" r="1.4" fill="currentColor"></circle></svg><span><span class="wordmark">Slowfreeze Builds</span></span></a>
-<nav><a href="/">Articles</a><a href="{cfg['art_site_url']}" rel="noopener">The site</a></nav>
-</div></header>
-"""
+    return place_tiers(h), lcp[0]
 
 
 # Entity graph (from /workspace/course/seo/guide.circularsurrealism.com-home.jsonld.json).
@@ -323,14 +270,8 @@ AUTHOR_BOX = f"""<aside class="author-box" aria-label="About the author">
 """
 
 
-FOOT = f"""<footer class="site-footer"><div class="wrap">
-<p class="credit"><strong>Written with Grok.</strong> The case-study site, <a href="{cfg['art_site_url']}" rel="noopener">circularsurrealism.com</a>, was built with Grok Build by SpaceXSI. These articles and the guides are independent and are not made, endorsed or sponsored by SpaceXSI.</p>
-<p class="small">&copy; Slowfreeze Builds · by Slowfreeze, creator of <a href="{cfg['art_site_url']}" rel="noopener">Circular Surrealism</a></p>
-</div></footer>
-<a class="tier-float" href="#guides" hidden>Guides from $19</a>
-<script src="/site.js" defer></script>
-</body></html>
-"""
+FOOT = f"""<p class="credit"><strong>Written with Grok.</strong> The case-study site, <a href="{cfg['art_site_url']}" rel="noopener">circularsurrealism.com</a>, was built with Grok Build by SpaceXSI. These articles and the guides are independent and are not made, endorsed or sponsored by SpaceXSI.</p>
+<p class="small">&copy; Slowfreeze Builds · by Slowfreeze, creator of <a href="{cfg['art_site_url']}" rel="noopener">Circular Surrealism</a></p>"""
 
 
 def check_meta(a):
@@ -343,26 +284,66 @@ def check_meta(a):
         warnings.append(f"{a['slug']}: canonical in front matter is {a.get('canonical')!r}, expected {want!r}")
 
 
+def prepare_font():
+    try:
+        from fontTools.ttLib import TTFont
+        font = TTFont(str(STATIC / "fonts" / "syne-latin.woff2"))
+        font.flavor = None
+        font.save("/tmp/syne.ttf")
+    except Exception as exc:
+        print("font", exc)
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
     for f in STATIC.iterdir():
+        if f.name in {"style.css", "site.js"} or f.is_dir():
+            continue
         shutil.copy2(f, OUT / f.name)
     (OUT / "CNAME").write_text(HUB.split("//", 1)[1] + "\n")
     (OUT / ".nojekyll").write_text("")
+    hub_assets.begin(OUT)
+    prepare_font()
+    catalog, masters = hub_assets.encode_collection()
+    knights = [rec["s"] for rec in catalog if rec["k"] == "knight"]
+    assets = hub_assets.publish_static()
+    boot, catalog_bytes = hub_assets.boot_source(catalog, cfg["art_site_url"])
+    print("inline catalog bytes", catalog_bytes)
+    hub_assets.write_sw()
 
     arts = {p.stem: parse(p) for p in CONTENT.glob("*.md") if p.name.lower() != "readme.md"}
     order = [s for s in cfg["article_order"] if s in arts] + sorted(s for s in arts if s not in cfg["article_order"])
+    search = []
+    for slug in order:
+        a = arts[slug]
+        search.append({"title": a["h1"], "description": a["description"], "url": f"/{slug}/",
+                       "headings": re.findall(r"^##\s+(.+)$", a["body_md"], re.M)})
+    index_url = hub_assets.write_search(search)
+
+    def shell(preload="", end=""):
+        return {"lang": cfg["lang"], "site": cfg["site_name"], "art": cfg["art_site_url"],
+                "assets": assets, "boot": boot, "index": index_url, "footer": FOOT,
+                "preload": preload, "end": end}
+
+    def knight_path(key):
+        if not knights:
+            return None
+        return masters.get(knights[stable_index(key, len(knights))])
+
     cards = []
     lastmods = {}
-    for slug in order:
+    for i, slug in enumerate(order):
         a = arts[slug]
         assert a["slug"] == slug, f"slug mismatch in {slug}.md"
         check_meta(a)
         canonical = f"{HUB}/{slug}/"
-        og = og_image(Path(a["og_image"]).name, slug) if a.get("og_image") else None
-        body = render_body(a["body_md"], slug)
+        og = hub_assets.og_image(slug, a["h1"], knight_path(slug), HUB)
+        body, lcp = render_body(a["body_md"], slug)
+        body = hub_render.insert_chapter(body)
+        heads = hub_render.headings(body)
+        body = hub_render.fold_faq(body)
         ld = {"@context": "https://schema.org", "@type": "Article", "@id": f"{canonical}#article",
               "headline": a["h1"][:110], "description": a["description"], "mainEntityOfPage": canonical,
               "author": {"@type": "Person", "@id": PERSON_ID, "name": cfg["author"], "url": ABOUT_URL,
@@ -371,7 +352,6 @@ def build():
               "isPartOf": {"@id": WEBSITE_ID}, "about": {"@id": "https://circularsurrealism.com/#website"}}
         if og:
             ld["image"] = og
-        # Dates come only from front matter (filled from git history); never guessed.
         for key, field in (("datePublished", "published"), ("dateModified", "updated")):
             if a.get(field):
                 ld[key] = str(a[field])
@@ -379,47 +359,73 @@ def build():
                 warnings.append(f"{slug}: no '{field}:' in front matter, {key} left out")
         lastmods[f"{HUB}/{slug}/"] = str(a.get("updated") or a.get("published") or "") or None
         extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-        page = head(a["title"], a["description"], canonical, og, "article", extra)
-        page += f"""<main id="main" class="wrap article">
+        end = "film" if i % 3 == 0 else "still"
+        slot = ' data-film-slot="loop"' if end == "film" else ""
+        neighbors = []
+        for j in (i - 1, i + 1, i - 2, i + 2):
+            if 0 <= j < len(order) and order[j] != slug:
+                neighbors.append((order[j], arts[order[j]]["h1"]))
+            if len(neighbors) == 3:
+                break
+        main = f"""<main id="main" class="article"><div class="wrap">
 <p class="eyebrow"><a href="/">Slowfreeze Builds</a> · Case study: circularsurrealism.com</p>
 <h1>{html.escape(a['h1'])}</h1>
 <p class="dek">{html.escape(a['description'])}</p>
+{hub_render.toc(heads)}
 <div class="prose">
 {body}
 </div>
-{AUTHOR_BOX}</main>
-""" + FOOT
+<figure class="chapter dock" id="end-piece"{slot}><script>document.write(window.__endHTML||"")</script></figure>
+{hub_render.related(neighbors)}
+{AUTHOR_BOX}</div></main>"""
+        page = hub_render.document("article", a["title"], a["description"], canonical, og, "article", extra, main,
+                                   shell(hub_render.preload(lcp, hub_render.ARTICLE_SIZES), end))
         d = OUT / slug
         d.mkdir()
         (d / "index.html").write_text(page)
-        thumb = image(Path(a["og_image"]).name) if a.get("og_image") else None
-        img = f'<img src="{thumb[0].replace("-1600", "-900")}" alt="" width="{thumb[1]}" height="{thumb[2]}" loading="lazy" decoding="async">' if thumb else ""
-        cards.append(f'<li class="card"><a href="/{slug}/">{img}<div><h2>{html.escape(a["h1"])}</h2><p>{html.escape(a["description"])}</p><span class="more">Read the article →</span></div></a></li>')
+        cover = image(Path(a["og_image"]).name) if a.get("og_image") else None
+        cards.append(hub_render.card(slug, a["h1"], a["description"], pretty_date(a.get("published")), cover))
 
     idx_desc = cfg["site_tagline"][:155]
     site_ld = home_graph()
-    page = head("Build a High-End Website with AI — Slowfreeze Builds", idx_desc, f"{HUB}/",
-                og_image(Path(arts[order[0]]["og_image"]).name, "home") if order else None,
-                extra=f'<script type="application/ld+json">{json.dumps(site_ld, ensure_ascii=False)}</script>')
-    page += f"""<main id="main" class="wrap home">
-<section class="intro">
+    home_og = hub_assets.og_image("home", "Build a high-end website with AI", knight_path("home"), HUB) if order else None
+    note = 'Every number here comes from the real build: the chat history, the code, or the author\'s own article. Nothing is invented, and load times were never measured, so you will not find "X seconds faster" claims.'
+    home = f"""<main id="main">
+<section class="hero">
+<div class="hero-copy">
 <p class="eyebrow">Free articles</p>
-<h1>Build a high-end website with AI</h1>
+{hub_render.kinetic("Build a high-end website with AI")}
 <p class="dek">{html.escape(cfg['site_tagline'])}</p>
-<p>Every number here comes from the real build: the chat history, the code, or the author's own article. Nothing is invented, and load times were never measured, so you will not find "X seconds faster" claims.</p>
+<p class="hero-note">{html.escape(note)}</p>
+<p class="hero-piece" id="hero-piece"><script>document.write(window.__heroName||"")</script></p>
+<a class="scroll-cue" href="#guides">Scroll</a>
+</div>
+<div class="hero-frame" id="hero-frame"><div class="hero-art"><div class="hero-shift" id="hero-shift"><script>document.write(window.__heroHTML||"")</script></div></div></div>
 </section>
+<section class="moment dock" id="moment-0"><script>document.write(window.__momentHTML[0]||"")</script></section>
+<div class="wrap">
 {tiers_block()}
+</div>
+<section class="moment dock" id="moment-1"><script>document.write(window.__momentHTML[1]||"")</script></section>
+<div class="wrap">
 <h2 class="list-h">The articles</h2>
 <ul class="cards">
 {''.join(cards)}
 </ul>
-{AUTHOR_BOX}</main>
-""" + FOOT
+{AUTHOR_BOX}
+</div>
+<section class="film-moment dock" id="film-moment" data-film-slot="scrub"><div class="film-sticky"><div class="film-stage" id="film-stage"><script>document.write(window.__filmStageHTML||"")</script></div></div></section>
+<section class="strip"><div class="wrap"><h2>From the collection</h2><ul class="strip-row" id="strip-row"><script>document.write(window.__thumbsHTML||"")</script></ul></div></section>
+</main>"""
+    page = hub_render.document("home", "Build a High-End Website with AI — Slowfreeze Builds", idx_desc, f"{HUB}/",
+                               home_og, "website",
+                               f'<script type="application/ld+json">{json.dumps(site_ld, ensure_ascii=False)}</script>',
+                               home, shell())
     (OUT / "index.html").write_text(fill_placeholders(page, "index"))
 
-    nf = head("Page not found — Slowfreeze Builds", "This page does not exist.", f"{HUB}/404.html", None)
-    nf = nf.replace("<head>", '<head>\n<meta name="robots" content="noindex">')
-    nf += '<main id="main" class="wrap home"><h1>Not here.</h1><p class="dek">This page does not exist. <a href="/">Back to the articles</a>.</p></main>' + FOOT
+    missing = """<main id="main" class="wrap missing"><h1>Not here.</h1><p class="dek">This page does not exist. <a href="/">Back to the articles</a>.</p><figure class="lone" id="lone-orb"><script>document.write(window.__orbHTML||"")</script></figure></main>"""
+    nf = hub_render.document("missing", "Page not found — Slowfreeze Builds", "This page does not exist.", f"{HUB}/404.html",
+                             None, "website", '<meta name="robots" content="noindex">', missing, shell())
     (OUT / "404.html").write_text(nf)
 
     urls = [f"{HUB}/"] + [f"{HUB}/{s}/" for s in order]
