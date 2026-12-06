@@ -3,7 +3,6 @@
 (function () {
   var pieces = __PIECES__;
   var films = __FILMS__;
-  var ART = __ART_URL__;
   var HERO_SIZES = "(max-width: 700px) 42vw, 62vw";
   var THEMES = ["lagoon", "aureole", "noir"];
   var ORB = { lagoon: "mystic-orb-46", aureole: "mystic-orb-43", noir: "mystic-orb-50" };
@@ -58,8 +57,28 @@
       + '<source type="image/webp" srcset="' + p.wv + '" sizes="' + sizes + '">'
       + '<img' + cls + ' src="' + p.j + '" alt="' + alt + '" width="' + p.w + '" height="' + p.h + '"' + lazy + vt + '></picture>';
   }
+  function usableHref(href) {
+    if (!href) return "";
+    if (href === "https://circularsurrealism.com" || href === "https://circularsurrealism.com/") return "";
+    if (href.indexOf("https://circularsurrealism.com/works/") !== 0
+        && href.indexOf("https://circularsurrealism.com/collections/") !== 0) return "";
+    return href;
+  }
+  function onSite(href) {
+    var url = usableHref(href);
+    if (!url) return "";
+    return '<a href="' + esc(url) + '">On the site</a>';
+  }
+  function heroLabel(hero) {
+    if (!hero) return "";
+    var name = esc(hero.a || "");
+    var href = usableHref(hero.href);
+    if (!href) return name;
+    return '<a href="' + esc(href) + '">' + name + '</a>';
+  }
   function caption(p) {
-    return '<figcaption>' + esc(p.a) + ' · <a href="' + ART + '">On the site</a></figcaption>';
+    var link = onSite(p.href);
+    return '<figcaption>' + esc(p.a) + (link ? ' · ' + link : '') + '</figcaption>';
   }
   function filmVisual(f) {
     if (!f) return "";
@@ -69,18 +88,23 @@
   }
   function filmStage(f) {
     if (!f) return "";
+    var site = onSite(f.href);
     return filmVisual(f)
       + '<div class="film-copy"><p class="eyebrow">From the collection</p><h2 class="film-title">' + esc(f.title) + '</h2>'
-      + '<p class="film-links"><a class="film-link" href="' + f.src + '">Watch the mint</a> · <a href="' + ART + '">On the site</a></p>'
+      + '<p class="film-links"><a class="film-link" href="' + f.src + '">Watch the mint</a>'
+      + (site ? ' · ' + site : '') + '</p>'
       + '<button type="button" class="film-toggle" aria-pressed="false">Play</button></div>';
   }
   function thumbs(list) {
     var html = "";
     for (var i = 0; i < list.length; i++) {
       var p = list[i];
-      html += '<li><button type="button" class="thumb" data-loupe data-src="' + p.full + '" data-alt="' + esc(p.a) + '">'
-        + picture(p, { sizes: "160px", alt: p.a }).replace(' loading="lazy"', ' loading="lazy"')
-        + '</button><a href="' + ART + '">On the site</a></li>';
+      var href = usableHref(p.href);
+      var site = onSite(p.href);
+      html += '<li><button type="button" class="thumb" data-loupe data-src="' + p.full + '" data-alt="' + esc(p.a) + '"'
+        + (href ? ' data-href="' + esc(href) + '"' : '') + '>'
+        + picture(p, { sizes: "160px", alt: p.a })
+        + '</button>' + site + '</li>';
     }
     return html;
   }
@@ -193,7 +217,7 @@
     else root.removeAttribute("data-hero-film");
 
     window.__heroHTML = picture(hero, { sizes: HERO_SIZES, eager: true, cls: "hero-still" });
-    window.__heroName = hero ? hero.a : "";
+    window.__heroName = heroLabel(hero);
     window.__momentHTML = [picture(moments[0], { sizes: "(max-width: 800px) 100vw, 1200px" }) + (moments[0] ? caption(moments[0]) : ""),
       picture(moments[1], { sizes: "(max-width: 800px) 100vw, 1200px" }) + (moments[1] ? caption(moments[1]) : "")];
     window.__filmStageHTML = filmStage(momentFilm);
@@ -221,7 +245,9 @@
     if (momentFilm && endFilm && endFilm.s === momentFilm.s) endFilm = otherFilm(filmsHere, momentFilm);
     window.__chapterHTML = picture(chapter, { sizes: "(max-width: 820px) 100vw, 820px" }) + (chapter ? caption(chapter) : "");
     if (root.getAttribute("data-end") === "film" && endFilm) {
-      window.__endHTML = filmVisual(endFilm) + '<figcaption>' + esc(endFilm.title) + ' · <a href="' + endFilm.src + '">Watch the mint</a> · <a href="' + ART + '">On the site</a></figcaption>';
+      var endSite = onSite(endFilm.href);
+      window.__endHTML = filmVisual(endFilm) + '<figcaption>' + esc(endFilm.title) + ' · <a href="' + endFilm.src + '">Watch the mint</a>'
+        + (endSite ? ' · ' + endSite : '') + '</figcaption>';
       window.__articleFilm = endFilm;
     } else {
       window.__endHTML = picture(endStill, { sizes: "(max-width: 820px) 100vw, 820px" }) + (endStill ? caption(endStill) : "");
@@ -248,7 +274,7 @@
         if (el && map[id]) el.innerHTML = map[id];
       });
       var name = document.getElementById("hero-piece");
-      if (name) name.textContent = window.__heroName || "";
+      if (name) name.innerHTML = window.__heroName || "";
       markThemes();
       document.dispatchEvent(new Event("sfb-theme"));
     }

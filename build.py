@@ -7,7 +7,7 @@ Usage:  python build.py            # sync drafts, build into docs/
 Output goes to docs/ so GitHub Pages can serve "main branch, /docs folder".
 Nothing here publishes or pushes anything.
 """
-import hashlib, html, json, re, shutil, sys
+import hashlib, html, json, re, shutil, subprocess, sys
 from pathlib import Path
 
 import markdown
@@ -446,6 +446,12 @@ def build():
     print("NEEDS FACT markers:", ", ".join(needs) or "none")
     for w in sorted(set(warnings)):
         print("WARN", w)
+
+    checker = ROOT / "scripts" / "check-piece-links.py"
+    print("Piece link check:", flush=True)
+    rc = subprocess.run([sys.executable, str(checker)]).returncode
+    if rc != 0:
+        sys.exit(rc)
 
 
 if __name__ == "__main__":

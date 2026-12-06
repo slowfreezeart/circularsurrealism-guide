@@ -6,15 +6,27 @@ var x = 0;
 var y = 0;
 var drag = null;
 
-export function open(src, alt) {
+export function open(src, alt, href) {
   var dialog = document.getElementById("lightbox");
   var stage = document.getElementById("lb-stage");
   var loupe = document.getElementById("lb-loupe");
   var cap = document.getElementById("lb-cap");
+  var site = document.getElementById("lb-site");
   if (!dialog || !stage) return;
   scale = 1; x = 0; y = 0;
   stage.innerHTML = '<img id="lb-img" src="' + src + '" alt="' + alt.replace(/"/g, "&quot;") + '" draggable="false">';
   if (cap) cap.textContent = alt;
+  if (site) {
+    var ok = href && href !== "https://circularsurrealism.com" && href !== "https://circularsurrealism.com/"
+      && (href.indexOf("https://circularsurrealism.com/works/") === 0 || href.indexOf("https://circularsurrealism.com/collections/") === 0);
+    if (ok) {
+      site.href = href;
+      site.hidden = false;
+    } else {
+      site.removeAttribute("href");
+      site.hidden = true;
+    }
+  }
   if (loupe) {
     loupe.style.backgroundImage = 'url("' + src + '")';
     loupe.hidden = !matchMedia("(pointer: fine)").matches;

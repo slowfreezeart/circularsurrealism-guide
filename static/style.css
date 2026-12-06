@@ -149,6 +149,8 @@ html.is-still .kinetic span { animation: none; }
 .hero-video { position: absolute; inset: 0; opacity: 0; z-index: 2; }
 .hero-frame.is-playing .hero-video { opacity: 1; }
 .hero-piece { color: var(--subtle); font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-piece a { color: inherit; text-underline-offset: 3px; }
+.hero-piece a:hover, .hero-piece a:focus-visible { color: var(--fg); }
 .scroll-cue { color: var(--accent); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
 .hero-note { color: var(--muted); }
 @view-transition { navigation: auto; }
@@ -327,7 +329,7 @@ html.is-still .opening, html.is-open .opening { visibility: hidden; }
 .lb-stage { overflow: hidden; min-height: 240px; display: grid; place-items: center; touch-action: none; }
 .lb-stage img { max-width: 100%; max-height: 72vh; object-fit: contain; }
 .lb-loupe { min-height: 220px; background-repeat: no-repeat; background-size: 220%; border-radius: var(--radius-sm); border: 1px solid var(--border); }
-.lb-loupe[hidden] { display: none; }
+.lb-loupe[hidden], #lb-site[hidden] { display: none; }
 .toast[hidden] { display: none; }
 .toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); z-index: 70; background: var(--accent); color: var(--accent-fg); padding: 8px 12px; border-radius: var(--radius-sm); }
 .burst-bit { position: fixed; left: 50%; top: 36%; width: 22px; height: 22px; z-index: 65; pointer-events: none; color: var(--accent); animation: burst 1s var(--ease) forwards; }

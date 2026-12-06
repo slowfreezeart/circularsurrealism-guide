@@ -271,7 +271,7 @@ document.addEventListener("click", function (e) {
   var btn = e.target.closest && e.target.closest("[data-loupe]");
   if (!btn) return;
   import(A.loupe).then(function (m) {
-    m.open(btn.getAttribute("data-src"), btn.getAttribute("data-alt") || "");
+    m.open(btn.getAttribute("data-src"), btn.getAttribute("data-alt") || "", btn.getAttribute("data-href") || "");
   });
 });
 
