@@ -139,7 +139,7 @@ def encode_collection():
         if not src.exists():
             continue
         rec = encode_file(src, piece["slug"], folder, True, True)
-        rec.update({"s": piece["slug"], "t": piece["theme"], "a": piece["alt"], "k": _kind(piece["slug"])})
+        rec.update({"s": piece["slug"], "t": piece["theme"], "a": piece["alt"], "k": _kind(piece["slug"]), "href": piece.get("href") or ""})
         masters[piece["slug"]] = src
         catalog.append(rec)
         print("piece", piece["slug"], rec["w"], rec["h"])
@@ -173,10 +173,10 @@ def publish_static(catalog_for_boot=None):
 
 
 def boot_source(catalog, art_url):
-    slim_films = [{"s": f["slug"], "t": f["theme"], "title": f["title"], "src": f["src"], "poster": f["poster"], "w": f["w"], "h": f["h"]} for f in FILMS]
+    slim_films = [{"s": f["slug"], "t": f["theme"], "title": f["title"], "src": f["src"], "poster": f["poster"], "w": f["w"], "h": f["h"], "href": f.get("href") or ""} for f in FILMS]
     slim = []
     for rec in catalog:
-        slim.append({k: rec[k] for k in ("s", "t", "a", "k", "w", "h", "av", "wv", "j", "full", "b")})
+        slim.append({k: rec[k] for k in ("s", "t", "a", "k", "w", "h", "av", "wv", "j", "full", "b", "href")})
     raw = (STATIC / "js" / "boot.js").read_text()
     payload_pieces = json.dumps(slim, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
     payload_films = json.dumps(slim_films, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")

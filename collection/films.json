@@ -7,7 +7,9 @@
     "poster": "https://ipfs.transientusercontent.xyz/ipfs/bafybeibw47vtxkz3qjng6uwzgywy7x36j3ledqakhcp7fubzxjfgj2c53q/thumbnail",
     "w": 2648,
     "h": 2160,
-    "duration": 30.069
+    "duration": 30.069,
+    "href": "https://circularsurrealism.com/works/mystic-orb-46-animation",
+    "page_status": "live"
   },
   {
     "slug": "mystic-orb-49-animation",
@@ -17,7 +19,9 @@
     "poster": "https://ipfs.transientusercontent.xyz/ipfs/bafybeifj7lux3om3qisj3m6odbenmyi5tsx6pthotetqi7wmbzitgaefju/thumbnail",
     "w": 2648,
     "h": 2160,
-    "duration": 30.07
+    "duration": 30.07,
+    "href": "https://circularsurrealism.com/works/mystic-orb-49-animation",
+    "page_status": "live"
   },
   {
     "slug": "mystic-orb-54-animation",
@@ -27,7 +31,9 @@
     "poster": "https://ipfs.transientusercontent.xyz/ipfs/bafybeiamn5asdj7wgoi6gwcpjjqvjgdmoqfpmxtxb3oh4s3y3sads4qqaa/thumbnail",
     "w": 2648,
     "h": 2160,
-    "duration": 30.069
+    "duration": 30.069,
+    "href": "https://circularsurrealism.com/works/mystic-orb-54-animation",
+    "page_status": "live"
   },
   {
     "slug": "mystic-orb-43-animation",
@@ -37,7 +43,9 @@
     "poster": "https://ipfs.transientusercontent.xyz/ipfs/bafybeibubajpptcto6ibiftcs2cojff7jdrshve2g4rhg5zuwv4bsfe7tu/thumbnail",
     "w": 2648,
     "h": 2160,
-    "duration": 30.069
+    "duration": 30.069,
+    "href": "https://circularsurrealism.com/works/mystic-orb-43-animation",
+    "page_status": "live"
   },
   {
     "slug": "aurelion-celestial-knight-5-animation",
@@ -47,7 +55,9 @@
     "poster": "https://ipfs.transientusercontent.xyz/ipfs/bafybeigy3bpit3zuaj2putgfuetfohfns2yttrghi3by4qfi3zj36s6sh4/thumbnail",
     "w": 2160,
     "h": 2880,
-    "duration": 15.069
+    "duration": 15.069,
+    "href": "https://circularsurrealism.com/works/aurelion-celestial-knight-5-animation",
+    "page_status": "live"
   },
   {
     "slug": "slowfreeze-celestial-knight-7-animation",
@@ -57,7 +67,9 @@
     "poster": "https://ipfs.transientusercontent.xyz/ipfs/bafybeiafffpflyo7nhpzwwkupcah6i5bbkqvyhx3vr3zukgxulx4hrbvxm/thumbnail",
     "w": 2880,
     "h": 2160,
-    "duration": 15.069
+    "duration": 15.069,
+    "href": "https://circularsurrealism.com/works/slowfreeze-celestial-knight-7-animation",
+    "page_status": "live"
   },
   {
     "slug": "mystic-orb-50-animation",
@@ -67,7 +79,9 @@
     "poster": "https://ipfs.transientusercontent.xyz/ipfs/bafybeiawh3rmfhqaobwjxgp6wtt4leo547eesrhn25c5rpsf6y67vy4vq4/thumbnail",
     "w": 2648,
     "h": 2160,
-    "duration": 30.07
+    "duration": 30.07,
+    "href": "https://circularsurrealism.com/works/mystic-orb-50-animation",
+    "page_status": "live"
   },
   {
     "slug": "mystic-orb-55-animation",
@@ -77,7 +91,9 @@
     "poster": "https://ipfs.transientusercontent.xyz/ipfs/bafybeiayaicnwe2avmwyrb3jv6vwovkrttef2dfipiy3rubnw6iknoabrm/thumbnail",
     "w": 2664,
     "h": 2160,
-    "duration": 30.069
+    "duration": 30.069,
+    "href": "https://circularsurrealism.com/works/mystic-orb-55-animation",
+    "page_status": "live"
   },
   {
     "slug": "dravion-dragon-knight-1-animation",
@@ -87,6 +103,8 @@
     "poster": "https://ipfs.transientusercontent.xyz/ipfs/bafybeif6ge3dcqgbfwncxil3uxzh6mwtmuwo7duwk45agi34cr6wmeqdhq/thumbnail",
     "w": 2160,
     "h": 2880,
-    "duration": 15.069
+    "duration": 15.069,
+    "href": "https://circularsurrealism.com/works/dravion-dragon-knight-1-animation",
+    "page_status": "live"
   }
 ]
