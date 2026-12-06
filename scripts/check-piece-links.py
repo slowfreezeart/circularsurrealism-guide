@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Check collection piece and film links, then the built pages.
 
-Fails when a still or film is missing a real piece or collection URL,
-when an after-sync still has no future /works/ URL, or when the built
-boot script still sends a piece caption or the lightbox at the homepage.
+Fails when a still or film link is missing, points at the homepage,
+or points at a collection page. Every piece href must be one
+individual /works/ page.
 
 Nav, footer, and the no-JS lightbox fallback may keep the homepage.
-Network title checks are skipped when this machine is offline.
+Those are site links, not piece links. Network title checks are
+skipped when this machine is offline.
 """
 import json
 import re
@@ -19,10 +20,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HOME = "https://circularsurrealism.com"
 HOME_SLASH = HOME + "/"
-WORKS = HOME + "/works/"
 COLLECTIONS = HOME + "/collections/"
 BARE = re.compile(r"https://circularsurrealism\.com/?(?![\w/])")
-EXPECT = {"pieces": 40, "films": 9, "works": 31, "collections": 18, "after_sync": 18}
+EXPECT = {"pieces": 40, "films": 9, "works": 49}
+PIECE_PAGE = re.compile(r"^https://circularsurrealism\.com/works/[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 failures = []
 
@@ -38,56 +39,67 @@ def load(name):
 def bad_href(href):
     if not isinstance(href, str) or not href:
         return "missing href"
-    if href in (HOME, HOME_SLASH) or href.rstrip("/") == HOME:
+    base = href.split("#", 1)[0].split("?", 1)[0]
+    if base in (HOME, HOME_SLASH) or base.rstrip("/") == HOME:
         return "href is the homepage"
-    if not (href.startswith(WORKS) or href.startswith(COLLECTIONS)):
-        return "href is not under /works/ or /collections/"
+    if base.rstrip("/") == HOME + "/collections" or base.startswith(COLLECTIONS):
+        return "href is a collection page"
+    if not PIECE_PAGE.match(href):
+        return "href is not an individual piece page"
     return ""
+
+
+def self_check():
+    """The rule itself, separate from the current catalog."""
+    rejected = {
+        "https://circularsurrealism.com": "homepage",
+        "https://circularsurrealism.com/": "homepage",
+        "https://circularsurrealism.com/#slowfreeze": "homepage",
+        "https://circularsurrealism.com/#": "homepage",
+        "https://circularsurrealism.com/collections": "collection",
+        "https://circularsurrealism.com/collections/": "collection",
+        "https://circularsurrealism.com/collections/based-knights": "collection",
+        "https://circularsurrealism.com/collections/mystic-orbs": "collection",
+        "https://circularsurrealism.com/works": "individual piece page",
+        "https://circularsurrealism.com/works/": "individual piece page",
+        "https://circularsurrealism.com/stage": "individual piece page",
+    }
+    for href, kind in rejected.items():
+        reason = bad_href(href)
+        if kind not in reason:
+            fail(f"self-check: {href} should fail as a {kind} link, got {reason!r}")
+    if bad_href("https://circularsurrealism.com/works/bk-still-eth-3"):
+        fail("self-check: an individual /works/ page was rejected")
 
 
 def check_data():
     pieces = load("pieces.json")
     films = load("films.json")
-    works = collections = after_sync = 0
+    works = 0
     for piece in pieces:
         label = piece.get("slug") or "(piece without slug)"
         reason = bad_href(piece.get("href"))
         if reason:
             fail(f"{label}: {reason}")
-        elif piece["href"].startswith(WORKS):
-            works += 1
         else:
-            collections += 1
-        status = piece.get("page_status")
-        if status not in ("live", "after-sync", "unminted"):
-            fail(f"{label}: page_status must be live, after-sync, or unminted")
-        future = piece.get("future_href", "MISSING")
-        if status == "after-sync":
-            after_sync += 1
-            if not isinstance(future, str) or not future.startswith(WORKS):
-                fail(f"{label}: after-sync piece needs future_href under /works/")
-        elif future is not None:
+            works += 1
+        if piece.get("page_status") != "live":
+            fail(f"{label}: page_status must be live")
+        if piece.get("future_href", "MISSING") is not None:
             fail(f"{label}: future_href must be null")
     for film in films:
         label = film.get("slug") or "(film without slug)"
         reason = bad_href(film.get("href"))
         if reason:
             fail(f"{label}: {reason}")
-        elif film["href"].startswith(WORKS):
-            works += 1
         else:
-            collections += 1
+            works += 1
         if film.get("page_status") != "live":
             fail(f"{label}: film page_status must be live")
     print(f"pieces {len(pieces)}, films {len(films)}")
-    print(f"href: {works} /works, {collections} /collections, {after_sync} after-sync")
-    if len(pieces) != EXPECT["pieces"] or len(films) != EXPECT["films"]:
-        fail(f"expected {EXPECT['pieces']} pieces and {EXPECT['films']} films")
-    if works != EXPECT["works"] or collections != EXPECT["collections"] or after_sync != EXPECT["after_sync"]:
-        fail(
-            f"expected {EXPECT['works']} /works, {EXPECT['collections']} collections, "
-            f"{EXPECT['after_sync']} after-sync"
-        )
+    print(f"href: {works} individual piece pages")
+    if len(pieces) != EXPECT["pieces"] or len(films) != EXPECT["films"] or works != EXPECT["works"]:
+        fail(f"expected {EXPECT['pieces']} pieces, {EXPECT['films']} films, {EXPECT['works']} piece pages")
     return pieces, films
 
 
@@ -156,6 +168,8 @@ def check_boot(path):
         fail(f"{page}: hero name is still plain text")
     if "name.innerHTML = window.__heroName" not in script:
         fail(f"{page}: hero name is not written as a link")
+    if "/collections/" in script:
+        fail(f"{page}: boot script still has a collection URL")
     for kind, rows in (("piece", payload(script, "pieces", page)), ("film", payload(script, "films", page))):
         for row in rows:
             reason = bad_href(row.get("href"))
@@ -177,6 +191,8 @@ def check_loupe(path, page):
     text = path.read_text()
     if 'getElementById("lb-site")' not in text or "site.href = href" not in text:
         fail(f"{page}: lightbox does not set #lb-site from the piece href")
+    if "/collections/" in text:
+        fail(f"{page}: lightbox still accepts a collection page as a piece link")
     if BARE.findall(strip_comparisons(text)):
         fail(f"{page}: #lb-site update still hardcodes the homepage")
 
@@ -192,11 +208,24 @@ def check_main(path, page):
         fail(f"{page}: main.js hardcodes the homepage as a piece target")
 
 
-def page_title(body):
-    match = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
+def page_text(body, pattern):
+    match = re.search(pattern, body, re.I | re.S)
     if not match:
         return ""
-    return re.sub(r"\s+", " ", unescape(match.group(1))).strip()
+    text = re.sub(r"<[^>]+>", "", match.group(1))
+    return re.sub(r"\s+", " ", unescape(text)).strip()
+
+
+def page_title(body):
+    return page_text(body, r"<title[^>]*>(.*?)</title>")
+
+
+def canonical_url(body):
+    match = re.search(r'<link[^>]+rel="canonical"[^>]*>', body, re.I)
+    if not match:
+        return ""
+    href = re.search(r'href="([^"]+)"', match.group(0))
+    return href.group(1).strip() if href else ""
 
 
 def check_network(pieces, films):
@@ -214,6 +243,7 @@ def check_network(pieces, films):
         try:
             with urllib.request.urlopen(req, timeout=20) as res:
                 status = res.status
+                final = res.geturl()
                 body = res.read(200000).decode("utf-8", "replace")
         except urllib.error.HTTPError as exc:
             fail(f"{url}: HTTP {exc.code}")
@@ -222,22 +252,28 @@ def check_network(pieces, films):
             offline = exc
             break
         title = page_title(body)
-        good = status == 200 and "| Slowfreeze" in title and title != "Circular Surrealism"
+        canonical = canonical_url(body)
+        h1 = page_text(body, r"<h1[^>]*>(.*?)</h1>")
         print(f"{status}  {title or '(no title)'}  {url}")
-        if not good:
-            if url.startswith(WORKS):
-                fail(f"{url}: /works/ page is not the piece (HTTP {status}, title {title!r})")
-            else:
-                fail(f"{url}: collection page is not live (HTTP {status}, title {title!r})")
+        if status != 200 or final.split("#", 1)[0].rstrip("/") != url.rstrip("/"):
+            fail(f"{url}: piece page did not load (HTTP {status}, final {final})")
+        elif canonical != url:
+            fail(f"{url}: canonical is {canonical or '(none)'}, not this piece")
+        elif not h1 or "| Slowfreeze" not in title or title.startswith("Circular Surrealism"):
+            fail(f"{url}: page is not the piece (title {title!r}, h1 {h1!r})")
     if offline is not None:
         print(f"network: skipped, offline ({offline})")
 
 
 def main():
+    self_check()
     pieces, films = check_data()
-    check_boot(ROOT / "docs" / "index.html")
-    check_boot(ROOT / "docs" / "how-to-build-a-website-with-ai" / "index.html")
-    check_boot(ROOT / "docs" / "404.html")
+    pages = sorted((ROOT / "docs").rglob("*.html"))
+    print(f"crawl: {len(pages)} built pages")
+    if not pages:
+        fail("docs: no built HTML, run build.py first")
+    for path in pages:
+        check_boot(path)
     if "--no-network" not in sys.argv:
         check_network(pieces, films)
     else:

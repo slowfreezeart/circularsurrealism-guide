@@ -58,10 +58,9 @@
       + '<img' + cls + ' src="' + p.j + '" alt="' + alt + '" width="' + p.w + '" height="' + p.h + '"' + lazy + vt + '></picture>';
   }
   function usableHref(href) {
-    if (!href) return "";
-    if (href === "https://circularsurrealism.com" || href === "https://circularsurrealism.com/") return "";
-    if (href.indexOf("https://circularsurrealism.com/works/") !== 0
-        && href.indexOf("https://circularsurrealism.com/collections/") !== 0) return "";
+    if (!href || href.indexOf("https://circularsurrealism.com/works/") !== 0) return "";
+    var slug = href.slice("https://circularsurrealism.com/works/".length).split(/[?#]/)[0];
+    if (!slug || slug.indexOf("/") !== -1) return "";
     return href;
   }
   function onSite(href) {
