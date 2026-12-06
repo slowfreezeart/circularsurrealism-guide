@@ -17,8 +17,10 @@ export function open(src, alt, href) {
   stage.innerHTML = '<img id="lb-img" src="' + src + '" alt="' + alt.replace(/"/g, "&quot;") + '" draggable="false">';
   if (cap) cap.textContent = alt;
   if (site) {
-    var ok = href && href !== "https://circularsurrealism.com" && href !== "https://circularsurrealism.com/"
-      && (href.indexOf("https://circularsurrealism.com/works/") === 0 || href.indexOf("https://circularsurrealism.com/collections/") === 0);
+    var slug = href && href.indexOf("https://circularsurrealism.com/works/") === 0
+      ? href.slice("https://circularsurrealism.com/works/".length).split(/[?#]/)[0]
+      : "";
+    var ok = !!slug && slug.indexOf("/") === -1;
     if (ok) {
       site.href = href;
       site.hidden = false;
