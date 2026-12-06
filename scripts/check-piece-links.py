@@ -22,7 +22,7 @@ HOME_SLASH = HOME + "/"
 WORKS = HOME + "/works/"
 COLLECTIONS = HOME + "/collections/"
 BARE = re.compile(r"https://circularsurrealism\.com/?(?![\w/])")
-EXPECT = {"pieces": 40, "films": 9, "works": 28, "collections": 21, "after_sync": 18}
+EXPECT = {"pieces": 40, "films": 9, "works": 31, "collections": 18, "after_sync": 18}
 
 failures = []
 
