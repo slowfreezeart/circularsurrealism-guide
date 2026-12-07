@@ -6,7 +6,7 @@ MARK = '<svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ci
 
 HERO_SIZES = "(max-width: 800px) 100vw, 62vw"
 ARTICLE_SIZES = "(max-width: 820px) 100vw, 820px"
-CARD_SIZES = "(max-width: 720px) 100vw, 380px"
+CARD_SIZES = "(max-width: 719px) calc(100vw - 34px), calc((min(1180px, 100vw - 32px) - 26px) / 2)"
 
 
 def picture(p, alt, sizes, eager=False, cls="", vt=False):

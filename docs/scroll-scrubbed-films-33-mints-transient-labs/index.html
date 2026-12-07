@@ -182,8 +182,8 @@ html.is-still .kinetic span { animation: none; }
 .hero-note { color: var(--muted); }
 @view-transition { navigation: auto; }
 ::view-transition-old(guide-cover), ::view-transition-new(guide-cover) { animation-duration: 0.45s; animation-timing-function: var(--ease); }</style>
-<link rel="preload" href="/assets/f/style.d2c840bae3.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="/assets/f/style.d2c840bae3.css"></noscript>
+<link rel="preload" href="/assets/f/style.e980a0ce0e.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/f/style.e980a0ce0e.css"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://guide.circularsurrealism.com/scroll-scrubbed-films-33-mints-transient-labs/#article", "headline": "Scroll-scrubbed films and 33 mints: lighter copies, then IPFS hosting", "description": "How 33 scroll-scrubbed AI Art films, 745.8 MB in all, were minted on Transient Labs so a new homepage could stream them from IPFS.", "mainEntityOfPage": "https://guide.circularsurrealism.com/scroll-scrubbed-films-33-mints-transient-labs/", "author": {"@type": "Person", "@id": "https://circularsurrealism.com/#slowfreeze", "name": "Slowfreeze", "url": "https://circularsurrealism.com/about", "sameAs": ["https://x.com/Slowfreeze98", "https://www.transient.xyz/@slowfreeze", "https://opensea.io/Slowfreeze"]}, "publisher": {"@type": "Organization", "@id": "https://guide.circularsurrealism.com/#org", "name": "Slowfreeze Builds", "logo": {"@type": "ImageObject", "url": "https://guide.circularsurrealism.com/circular-surrealism-icon.png"}}, "isPartOf": {"@id": "https://guide.circularsurrealism.com/#website"}, "about": {"@id": "https://circularsurrealism.com/#website"}, "image": "https://guide.circularsurrealism.com/assets/og/scroll-scrubbed-films-33-mints-transient-labs.jpg", "datePublished": "2026-12-03T10:19:31-06:00", "dateModified": "2026-12-03T10:19:31-06:00"}</script>
 <script>/* Runs in the head, before first paint. Picks the theme, hero, and films.
    The hero image is always a local still so a minted video can never be LCP. */
@@ -442,7 +442,7 @@ html.is-still .kinetic span { animation: none; }
     var orb = find(pieces, ORB[theme]) || pool(theme).filter(function (p) { return p.k === "orb"; })[0];
     window.__orbHTML = picture(orb, { sizes: "(max-width: 800px) 100vw, 640px" }) + (orb ? caption(orb) : "");
     var cardPiece = list[hash("card|" + theme) % list.length];
-    window.__cardFallback = picture(cardPiece, { sizes: "(max-width: 720px) 100vw, 380px" });
+    window.__cardFallback = picture(cardPiece, { sizes: "(max-width: 719px) calc(100vw - 34px), calc((min(1180px, 100vw - 32px) - 26px) / 2)" });
 
     if (live) {
       var map = {

@@ -218,6 +218,7 @@ html.is-still .opening, html.is-open .opening { visibility: hidden; }
 }
 .film-link { display: inline-flex; min-height: 44px; align-items: center; padding: 0 14px; border-radius: var(--radius-sm); }
 .cards { list-style: none; padding: 0; margin: 8px 0 48px; display: grid; gap: 22px; }
+@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .card { border: 1px solid var(--border); border-radius: var(--radius); background: color-mix(in oklab, var(--bg-elevated) 88%, transparent); content-visibility: auto; contain-intrinsic-size: auto 520px; transform-style: preserve-3d; }
 .card > a { display: block; color: inherit; text-decoration: none; }
 .card-media { overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; }
