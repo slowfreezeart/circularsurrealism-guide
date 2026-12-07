@@ -255,7 +255,7 @@
     var orb = find(pieces, ORB[theme]) || pool(theme).filter(function (p) { return p.k === "orb"; })[0];
     window.__orbHTML = picture(orb, { sizes: "(max-width: 800px) 100vw, 640px" }) + (orb ? caption(orb) : "");
     var cardPiece = list[hash("card|" + theme) % list.length];
-    window.__cardFallback = picture(cardPiece, { sizes: "(max-width: 720px) 100vw, 380px" });
+    window.__cardFallback = picture(cardPiece, { sizes: "(max-width: 719px) calc(100vw - 34px), calc((min(1180px, 100vw - 32px) - 26px) / 2)" });
 
     if (live) {
       var map = {
