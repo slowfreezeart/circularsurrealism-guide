@@ -101,6 +101,8 @@ def document(page, title, desc, canonical, og_img, og_type, extra, main, shell):
     fonts = assets["fonts"]
     asset_json = ('{"motion":"%s","film":"%s","search":"%s","sound":"%s","loupe":"%s","index":"%s"}'
                   % (js["motion"], js["film"], js["search"], js["sound"], js["loupe"], shell["index"]))
+    # Guide pages keep this float. Film stories pass sales False so the line is absent.
+    sales_float = '<a class="tier-float" href="#guides" hidden>Guides from $19</a>\n' if shell.get("sales", True) else ""
     return f"""<!doctype html>
 <html lang="{e(shell["lang"])}" data-page="{e(page)}"{end}>
 <head>
@@ -163,8 +165,7 @@ def document(page, title, desc, canonical, og_img, og_type, extra, main, shell):
 <footer class="site-footer"><div class="wrap">
 {shell["footer"]}
 </div></footer>
-<a class="tier-float" href="#guides" hidden>Guides from $19</a>
-<button type="button" class="to-top" id="to-top" aria-label="Back to top">{MARK}</button>
+{sales_float}<button type="button" class="to-top" id="to-top" aria-label="Back to top">{MARK}</button>
 <dialog class="search-dialog" id="search-dialog" aria-label="Search articles">
 <div class="search-head">
 <form role="search"><input id="search-input" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></form>
