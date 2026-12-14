@@ -136,12 +136,12 @@ TIERS = [
     {"key": "guide", "name": "The House Guide", "price": "$39", "featured": True, "badge": "Most complete",
      "points": ["21 modules, 115 written lessons", "152-page PDF + EPUB",
                 "Deep dives: live data, live counters, catalog and shop, performance, deep zoom, hero and search, gallery, themes and UI",
-                "Prompt library (22 prompts), troubleshooting playbook, build diary", "14-day refund"],
+                "Prompt library (22 prompts), troubleshooting playbook, build diary"],
      "button": "Get The House Guide"},
     {"key": "quick", "name": "Quick Start", "price": "$19",
      "points": ["7 modules, 41 written lessons", "61-page PDF + EPUB",
                 "Planning and content, the full performance module, publish, domain, backup, launch review",
-                "Prompt library (22 prompts)", "14-day refund"],
+                "Prompt library (22 prompts)"],
      "button": "Get Quick Start", "link": "QUICKSTART_URL"},
     {"key": "free", "name": "Performance Checklist", "price": "Free",
      "points": ["12-item checklist", "The full 8-lesson performance module", "14-page PDF"],
@@ -176,6 +176,56 @@ def tiers_block(heading="Build your own high-end site with AI", eyebrow="The gui
             f'<h2 class="tiers-h" id="{hid}-h">{e(heading)}</h2>'
             f'<div class="tier-grid">{out[0]}<div class="tier-pair">{out[1]}{out[2]}</div></div>'
             f'<p class="tiers-note">{e(TIER_NOTE)}</p></section>')
+
+
+FEATURED_SIZES = "(max-width: 719px) calc(100vw - 34px), 50vw"
+ADDON_SIZES = "(max-width: 719px) calc(100vw - 34px), (max-width: 1099px) 44vw, 29vw"
+
+
+def products_block():
+    """Home section for the template and its add-ons. One products.json entry is one card."""
+    path = ROOT / "products.json"
+    if not path.exists():
+        warnings.append("products.json missing; template section left out")
+        return ""
+    data = json.loads(path.read_text())
+    products = data.get("products") or []
+    if not products:
+        return ""
+    section = data["section"]
+    e = html.escape
+    cards = []
+    for p in products:
+        info = image(p["image"])
+        if not info:
+            raise SystemExit(f"product image missing: {p.get('image')}")
+        sizes = FEATURED_SIZES if p.get("featured") else ADDON_SIZES
+        media = hub_render.picture(info, p.get("alt") or "", sizes)
+        price = f'<p class="tier-price"><span class="now">{e(p["price"])}</span>'
+        if p.get("was"):
+            price += f'<s class="was" aria-label="regular price {e(p["was"])}">{e(p["was"])}</s>'
+        price += "</p>"
+        if p.get("price_note"):
+            price += f'<p class="tier-founding">{e(p["price_note"])}</p>'
+        summary = f'<p class="product-summary">{e(p["summary"])}</p>' if p.get("summary") else ""
+        lis = "".join(f"<li>{e(x)}</li>" for x in p.get("points") or [])
+        cls = "tier product featured" if p.get("featured") else "tier product"
+        btn = "tier-btn primary" if p.get("featured") else "tier-btn"
+        cards.append(
+            f'<div class="{cls}"><div class="product-media">{media}</div>'
+            f'<p class="product-kicker">{e(p.get("kicker") or "")}</p>'
+            f'<div class="tier-top"><h3 class="tier-name">{e(p["name"])}</h3></div>'
+            f"{price}{summary}<ul class=\"tier-points\">{lis}</ul>"
+            f'<a class="{btn}" href="{e(p["href"])}" rel="noopener">{e(p["button"])}</a></div>'
+        )
+    sid = section["id"]
+    return (
+        f'<section class="tiers products" id="{e(sid)}" aria-labelledby="{e(sid)}-h">'
+        f'<p class="tiers-eyebrow">{e(section["eyebrow"])}</p>'
+        f'<h2 class="tiers-h" id="{e(sid)}-h">{e(section["heading"])}</h2>'
+        f'<div class="tier-grid">{"".join(cards)}</div>'
+        f'<p class="tiers-note">{e(section["note"])}</p></section>'
+    )
 
 
 def tiers_bar():
@@ -237,6 +287,7 @@ def render_body(md_text, where):
     h = re.sub(r'<a href="(https?://(?!guide\.circularsurrealism\.com)[^"]+)"', r'<a href="\1" rel="noopener"', h)
     # code blocks become prompt cards
     h = h.replace("<pre><code>", '<div class="prompt"><span class="prompt-label">Prompt</span><button class="copy" type="button">Copy</button><pre><code>').replace("</code></pre>", "</code></pre></div>")
+    h = re.sub(r"<table\b[^>]*>.*?</table>", lambda m: f'<div class="table-scroll">{m.group(0)}</div>', h, flags=re.S)
     return place_tiers(h), lcp[0]
 
 
@@ -405,6 +456,9 @@ def build():
 <section class="moment dock" id="moment-0"><script>document.write(window.__momentHTML[0]||"")</script></section>
 <div class="wrap">
 {tiers_block()}
+</div>
+<div class="wrap">
+{products_block()}
 </div>
 <section class="moment dock" id="moment-1"><script>document.write(window.__momentHTML[1]||"")</script></section>
 <div class="wrap">
