@@ -1,0 +1,32 @@
+{
+  "_note": "Card data for the hub template section. Add a later product by appending one object to products. Facts come from the product listing and were measured on a clean install.",
+  "section": {
+    "id": "template",
+    "eyebrow": "The template and add-ons",
+    "heading": "Start from a measured, standalone portfolio template",
+    "note": "Add-ons install into The House template's add-on slot. Each add-on was measured in a clean copy of the template: tsc passes, and npm run verify and verify:release report 0 violations."
+  },
+  "products": [
+    {
+      "slug": "the-house",
+      "featured": true,
+      "name": "The House: Standalone Artist Portfolio Template",
+      "short_name": "The House template",
+      "kicker": "Template",
+      "price": "$45",
+      "was": "$55",
+      "price_note": "$45 founding price for the first 50 buyers, code FOUNDING45",
+      "summary": "A museum-style artist portfolio in React 19, TypeScript, Vite 8 and Tailwind 4. No backend, no database, no account to keep.",
+      "points": [
+        "11 routes and 9 atmospheres, with Quick look and deep zoom (drag, scroll, pinch, double-click)",
+        "One 349.46 kB JavaScript bundle (109.82 kB gzip) and one 39.82 kB stylesheet (8.83 kB gzip)",
+        "npm run verify and verify:release: 0 violations. npm test: 4 of 4 pass",
+        "0 px sideways scroll across 51 route and width cases at 1440, 390 and 360 px"
+      ],
+      "button": "Get The House template",
+      "href": "https://slowfreezebuilds.gumroad.com/l/xoryby?offer_code=FOUNDING45",
+      "image": "product-the-house.jpg",
+      "alt": "Cover of The House template listing nine atmospheres, deep zoom, static site and local fonts beside a phone showing a portfolio page."
+    }
+  ]
+}
