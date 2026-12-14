@@ -58,6 +58,7 @@
   --hair: linear-gradient(90deg, #8a6a28, #e8c56a, #fff4cc, #e8c56a, #8a6a28);
   --btn-fill: linear-gradient(90deg, #c9a24d, #e8c56a 30%, #f3d98f 50%, #e8c56a 70%, #c9a24d);
   --shadow-border: 0 0 0 1px rgba(232, 197, 106, 0.28), 0 12px 36px rgba(180, 130, 40, 0.12);
+  --nav-h: 64px;
 }
 html[data-theme="lagoon"] {
   --bg: #07141a; --bg-elevated: #0c1e26; --bg-subtle: #122830; --fg: #e8f7fa; --muted: #9ad0dc; --subtle: #6a9eaa;
@@ -96,7 +97,7 @@ button, input { font: inherit; color: inherit; }
 .skip:focus { top: 12px; }
 .wrap { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
 .site-header {
-  position: sticky; top: 0; z-index: 40;
+  position: sticky; top: 0; z-index: 40; isolation: isolate;
   background: color-mix(in oklab, var(--bg) 78%, transparent);
   backdrop-filter: blur(16px);
 }
@@ -182,8 +183,8 @@ html.is-still .kinetic span { animation: none; }
 .hero-note { color: var(--muted); }
 @view-transition { navigation: auto; }
 ::view-transition-old(guide-cover), ::view-transition-new(guide-cover) { animation-duration: 0.45s; animation-timing-function: var(--ease); }</style>
-<link rel="preload" href="/assets/f/style.23c24dadf1.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="/assets/f/style.23c24dadf1.css"></noscript>
+<link rel="preload" href="/assets/f/style.2d694501f7.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/f/style.2d694501f7.css"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://guide.circularsurrealism.com/add-connect-wallet-button-to-website/#article", "headline": "How to add a Connect Wallet button to your artist website: read-only, four chains, never signs", "description": "How to add wallet connect to your website without writing code: a read-only button for Ethereum, Base, Tezos and Solana, from a vibe coded AI Art site.", "mainEntityOfPage": "https://guide.circularsurrealism.com/add-connect-wallet-button-to-website/", "author": {"@type": "Person", "@id": "https://circularsurrealism.com/#slowfreeze", "name": "Slowfreeze", "url": "https://circularsurrealism.com/about", "sameAs": ["https://x.com/Slowfreeze98", "https://www.transient.xyz/@slowfreeze", "https://opensea.io/Slowfreeze"]}, "publisher": {"@type": "Organization", "@id": "https://guide.circularsurrealism.com/#org", "name": "Slowfreeze Builds", "logo": {"@type": "ImageObject", "url": "https://guide.circularsurrealism.com/circular-surrealism-icon.png"}}, "isPartOf": {"@id": "https://guide.circularsurrealism.com/#website"}, "about": {"@id": "https://circularsurrealism.com/#website"}, "image": "https://guide.circularsurrealism.com/assets/og/add-connect-wallet-button-to-website.jpg", "datePublished": "2026-11-06T10:09:49-06:00", "dateModified": "2026-11-06T10:09:49-06:00"}</script>
 <script>/* Runs in the head, before first paint. Picks the theme, hero, and films.
    The hero image is always a local still so a minted video can never be LCP. */
@@ -647,5 +648,5 @@ html.is-still .kinetic span { animation: none; }
 </dialog>
 <div class="toast" id="toast" role="status" hidden>Link copied</div>
 <script>window.__ASSETS={"motion":"/assets/f/motion.c5c0ac8d29.js","film":"/assets/f/film.a8f9ede737.js","search":"/assets/f/search.6c38ab587b.js","sound":"/assets/f/sound.39875b8a13.js","loupe":"/assets/f/loupe.70b5a31cca.js","index":"/assets/f/search.c64fae72c7.json"};</script>
-<script type="module" src="/assets/f/main.e296d61627.js"></script>
+<script type="module" src="/assets/f/main.4831841100.js"></script>
 </body></html>

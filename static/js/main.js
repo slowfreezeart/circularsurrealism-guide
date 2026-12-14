@@ -31,12 +31,18 @@ if (menuBtn && header) {
     if (e.key === "Escape" && header.classList.contains("is-menu")) setMenu(false);
   });
 }
+function syncNavHeight() {
+  if (!header) return;
+  root.style.setProperty("--nav-h", header.offsetHeight + "px");
+}
 function onScrollFlag() {
   if (header) header.classList.toggle("is-slim", window.scrollY > 24);
+  syncNavHeight();
   var top = document.getElementById("to-top");
   if (top) top.classList.toggle("is-on", window.scrollY > 700);
 }
 document.addEventListener("scroll", onScrollFlag, { passive: true });
+window.addEventListener("resize", syncNavHeight);
 onScrollFlag();
 
 var toTop = document.getElementById("to-top");
