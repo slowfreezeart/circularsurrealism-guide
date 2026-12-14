@@ -261,8 +261,145 @@ def place_tiers(h):
     return h + tiers_block()
 
 
-def render_body(md_text, where):
-    md_text = founding_line(md_text, where)
+def is_film_story(meta):
+    """layout: film-story opts out of the guide sales blocks.
+
+    series is already used by guide articles (for example "0 to 100"), so it
+    cannot be the switch. On a film story it only sets the eyebrow and the
+    sibling cards.
+    """
+    return str(meta.get("layout") or "").strip() == "film-story"
+
+
+def film_label(meta):
+    series = str(meta.get("series") or "").strip()
+    if series:
+        return f"{series} short film"
+    return "Short film"
+
+
+def film_watch(url, where):
+    href = str(url or "").strip()
+    if not href:
+        warnings.append(f"{where}: film-story is missing tl_url")
+        return ""
+    e = html.escape
+    return (
+        '<aside class="author-box" aria-label="Watch the film">\n'
+        '<p class="author-eyebrow">Watch the film</p>\n'
+        '<p>The full short film is on Transient Labs.</p>\n'
+        f'<p class="film-links"><a class="film-link" href="{e(href, quote=True)}" rel="noopener">Watch the film on Transient Labs</a></p>\n'
+        '</aside>\n'
+    )
+
+
+def film_series_html(slug, meta, arts):
+    """Cards for other film stories in the same series. Omitted when there are none."""
+    series = str(meta.get("series") or "").strip()
+    if not series:
+        return ""
+    sibs = []
+    for other, item in arts.items():
+        if other == slug or not is_film_story(item):
+            continue
+        if str(item.get("series") or "").strip() != series:
+            continue
+        sibs.append(item)
+    if not sibs:
+        return ""
+
+    def sort_key(item):
+        try:
+            part = int(item.get("series_part"))
+        except (TypeError, ValueError):
+            part = 10 ** 9
+        return (part, item.get("slug") or "")
+
+    sibs.sort(key=sort_key)
+    cards = []
+    for item in sibs:
+        cover = image(Path(item["og_image"]).name) if item.get("og_image") else None
+        cards.append(hub_render.card(item["slug"], item["h1"], item["description"], pretty_date(item.get("published")), cover))
+    heading = f"More {series} short films"
+    return f'<h2 class="list-h">{html.escape(heading)}</h2>\n<ul class="cards">\n{"".join(cards)}\n</ul>\n'
+
+
+def film_index_section(cards):
+    """Own index block. Empty when there are no film stories, so the home page is unchanged."""
+    if not cards:
+        return ""
+    return '<h2 class="list-h">Short films</h2>\n<ul class="cards">\n' + "".join(cards) + "\n</ul>\n"
+
+
+def split_order(order, arts):
+    guides = [s for s in order if not is_film_story(arts[s])]
+    films = [s for s in order if is_film_story(arts[s])]
+    return guides, films
+
+
+def guide_neighbors(slugs, i, arts):
+    neighbors = []
+    slug = slugs[i]
+    for j in (i - 1, i + 1, i - 2, i + 2):
+        if 0 <= j < len(slugs) and slugs[j] != slug:
+            neighbors.append((slugs[j], arts[slugs[j]]["h1"]))
+        if len(neighbors) == 3:
+            break
+    return neighbors
+
+
+def article_main(a, body, heads, slot, neighbors, arts):
+    """Return (main html, sales_float). Guide markup matches the previous template."""
+    if not is_film_story(a):
+        main = f"""<main id="main" class="article"><div class="wrap">
+<p class="eyebrow"><a href="/">Slowfreeze Builds</a> · Case study: circularsurrealism.com</p>
+<h1>{html.escape(a['h1'])}</h1>
+<p class="dek">{html.escape(a['description'])}</p>
+{hub_render.toc(heads)}
+<div class="prose">
+{body}
+</div>
+<figure class="chapter dock" id="end-piece"{slot}><script>document.write(window.__endHTML||"")</script></figure>
+{hub_render.related(neighbors)}
+{AUTHOR_BOX}</div></main>"""
+        return main, True
+    watch = film_watch(a.get("tl_url"), a["slug"])
+    series = film_series_html(a["slug"], a, arts)
+    main = f"""<main id="main" class="article" data-layout="film-story"><div class="wrap">
+<p class="eyebrow"><a href="/">Slowfreeze Builds</a> · {html.escape(film_label(a))}</p>
+<h1>{html.escape(a['h1'])}</h1>
+<p class="dek">{html.escape(a['description'])}</p>
+{hub_render.toc(heads)}
+<div class="prose">
+{body}
+</div>
+<figure class="chapter dock" id="end-piece"{slot}><script>document.write(window.__endHTML||"")</script></figure>
+{watch}{series}{AUTHOR_BOX}</div></main>"""
+    return main, False
+
+
+def render_article_page(meta, arts, shell, slot="still", neighbors=None):
+    """Full article document. Used by the film-story check and the same helpers as build()."""
+    slug = meta["slug"]
+    body, lcp = render_body(meta["body_md"], slug, sales=not is_film_story(meta))
+    body = hub_render.insert_chapter(body)
+    heads = hub_render.headings(body)
+    body = hub_render.fold_faq(body)
+    slot_attr = ' data-film-slot="loop"' if slot == "film" else ""
+    main, sales_on = article_main(meta, body, heads, slot_attr, neighbors or [], arts)
+    shell = dict(shell)
+    shell["sales"] = sales_on
+    if lcp and not shell.get("preload"):
+        shell["preload"] = hub_render.preload(lcp, hub_render.ARTICLE_SIZES)
+    canonical = f"{HUB}/{slug}/"
+    return hub_render.document("article", meta["title"], meta["description"], canonical, None, "article", "", main, shell)
+
+
+def render_body(md_text, where, sales=True):
+    if sales:
+        md_text = founding_line(md_text, where)
+    else:
+        md_text = md_text.replace(FOUNDING_TOKEN, "")
     md_text = re.sub(r"^- \[ \] ", "- \u2610 ", md_text, flags=re.M)
     md_text = fill_placeholders(md_text, where)
     h = markdown.markdown(md_text, extensions=["fenced_code", "tables", "toc", "attr_list", "sane_lists"],
@@ -288,7 +425,9 @@ def render_body(md_text, where):
     # code blocks become prompt cards
     h = h.replace("<pre><code>", '<div class="prompt"><span class="prompt-label">Prompt</span><button class="copy" type="button">Copy</button><pre><code>').replace("</code></pre>", "</code></pre></div>")
     h = re.sub(r"<table\b[^>]*>.*?</table>", lambda m: f'<div class="table-scroll">{m.group(0)}</div>', h, flags=re.S)
-    return place_tiers(h), lcp[0]
+    if sales:
+        h = place_tiers(h)
+    return h, lcp[0]
 
 
 # Entity graph (from /workspace/course/seo/guide.circularsurrealism.com-home.jsonld.json).
@@ -345,7 +484,10 @@ def prepare_font():
         print("font", exc)
 
 
-def build():
+def build(extra_paths=(), out_dir=None):
+    global OUT
+    if out_dir is not None:
+        OUT = Path(out_dir)
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
@@ -365,6 +507,9 @@ def build():
     hub_assets.write_sw()
 
     arts = {p.stem: parse(p) for p in CONTENT.glob("*.md") if p.name.lower() != "readme.md"}
+    for extra in extra_paths:
+        meta = parse(Path(extra))
+        arts[meta["slug"]] = meta
     order = [s for s in cfg["article_order"] if s in arts] + sorted(s for s in arts if s not in cfg["article_order"])
     search = []
     for slug in order:
@@ -373,25 +518,29 @@ def build():
                        "headings": re.findall(r"^##\s+(.+)$", a["body_md"], re.M)})
     index_url = hub_assets.write_search(search)
 
-    def shell(preload="", end=""):
+    def shell(preload="", end="", sales=True):
         return {"lang": cfg["lang"], "site": cfg["site_name"], "art": cfg["art_site_url"],
                 "assets": assets, "boot": boot, "index": index_url, "footer": FOOT,
-                "preload": preload, "end": end}
+                "preload": preload, "end": end, "sales": sales}
 
     def knight_path(key):
         if not knights:
             return None
         return masters.get(knights[stable_index(key, len(knights))])
 
+    guide_order, film_order = split_order(order, arts)
+    guide_pos = {slug: i for i, slug in enumerate(guide_order)}
+    film_pos = {slug: i for i, slug in enumerate(film_order)}
     cards = []
+    film_cards = []
     lastmods = {}
-    for i, slug in enumerate(order):
+    for slug in order:
         a = arts[slug]
         assert a["slug"] == slug, f"slug mismatch in {slug}.md"
         check_meta(a)
         canonical = f"{HUB}/{slug}/"
         og = hub_assets.og_image(slug, a["h1"], knight_path(slug), HUB)
-        body, lcp = render_body(a["body_md"], slug)
+        body, lcp = render_body(a["body_md"], slug, sales=slug not in film_pos)
         body = hub_render.insert_chapter(body)
         heads = hub_render.headings(body)
         body = hub_render.fold_faq(body)
@@ -410,32 +559,26 @@ def build():
                 warnings.append(f"{slug}: no '{field}:' in front matter, {key} left out")
         lastmods[f"{HUB}/{slug}/"] = str(a.get("updated") or a.get("published") or "") or None
         extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-        end = "film" if i % 3 == 0 else "still"
+        if slug in film_pos:
+            slot_i = film_pos[slug]
+            neighbors = []
+        else:
+            slot_i = guide_pos[slug]
+            neighbors = guide_neighbors(guide_order, slot_i, arts)
+        end = "film" if slot_i % 3 == 0 else "still"
         slot = ' data-film-slot="loop"' if end == "film" else ""
-        neighbors = []
-        for j in (i - 1, i + 1, i - 2, i + 2):
-            if 0 <= j < len(order) and order[j] != slug:
-                neighbors.append((order[j], arts[order[j]]["h1"]))
-            if len(neighbors) == 3:
-                break
-        main = f"""<main id="main" class="article"><div class="wrap">
-<p class="eyebrow"><a href="/">Slowfreeze Builds</a> · Case study: circularsurrealism.com</p>
-<h1>{html.escape(a['h1'])}</h1>
-<p class="dek">{html.escape(a['description'])}</p>
-{hub_render.toc(heads)}
-<div class="prose">
-{body}
-</div>
-<figure class="chapter dock" id="end-piece"{slot}><script>document.write(window.__endHTML||"")</script></figure>
-{hub_render.related(neighbors)}
-{AUTHOR_BOX}</div></main>"""
+        main, sales_on = article_main(a, body, heads, slot, neighbors, arts)
         page = hub_render.document("article", a["title"], a["description"], canonical, og, "article", extra, main,
-                                   shell(hub_render.preload(lcp, hub_render.ARTICLE_SIZES), end))
+                                   shell(hub_render.preload(lcp, hub_render.ARTICLE_SIZES), end, sales=sales_on))
         d = OUT / slug
         d.mkdir()
         (d / "index.html").write_text(page)
         cover = image(Path(a["og_image"]).name) if a.get("og_image") else None
-        cards.append(hub_render.card(slug, a["h1"], a["description"], pretty_date(a.get("published")), cover))
+        card = hub_render.card(slug, a["h1"], a["description"], pretty_date(a.get("published")), cover)
+        if slug in film_pos:
+            film_cards.append(card)
+        else:
+            cards.append(card)
 
     idx_desc = cfg["site_tagline"][:155]
     site_ld = home_graph()
@@ -466,7 +609,7 @@ def build():
 <ul class="cards">
 {''.join(cards)}
 </ul>
-{AUTHOR_BOX}
+{film_index_section(film_cards)}{AUTHOR_BOX}
 </div>
 <section class="film-moment dock" id="film-moment" data-film-slot="scrub"><div class="film-sticky"><div class="film-stage" id="film-stage"><script>document.write(window.__filmStageHTML||"")</script></div></div></section>
 <section class="strip"><div class="wrap"><h2>From the collection</h2><ul class="strip-row" id="strip-row"><script>document.write(window.__thumbsHTML||"")</script></ul></div></section>
@@ -509,6 +652,11 @@ def build():
     rc_films = subprocess.run([sys.executable, str(film_checker)]).returncode
     if rc_links != 0 or rc_films != 0:
         sys.exit(rc_links or rc_films)
+    story_checker = ROOT / "scripts" / "check-film-story.py"
+    print("Film story check:", flush=True)
+    rc_story = subprocess.run([sys.executable, str(story_checker), str(OUT)]).returncode
+    if rc_story != 0:
+        sys.exit(rc_story)
 
 
 if __name__ == "__main__":
