@@ -173,7 +173,18 @@ def publish_static(catalog_for_boot=None):
 
 
 def boot_source(catalog, art_url):
-    slim_films = [{"s": f["slug"], "t": f["theme"], "title": f["title"], "src": f["src"], "poster": f["poster"], "w": f["w"], "h": f["h"], "href": f.get("href") or ""} for f in FILMS]
+    slim_films = [{
+        "s": f["slug"],
+        "t": f["theme"],
+        "title": f["title"],
+        "src": f["src"],
+        "scroll": f.get("scroll") or "",
+        "poster": f["poster"],
+        "w": f["w"],
+        "h": f["h"],
+        "href": f.get("href") or "",
+        "mint": f.get("mint") or "",
+    } for f in FILMS]
     slim = []
     for rec in catalog:
         slim.append({k: rec[k] for k in ("s", "t", "a", "k", "w", "h", "av", "wv", "j", "full", "b", "href")})

@@ -1,25 +1,52 @@
-/* Minted-film scrub. Poster first. The file is attached only after first
-   paint, and only while the section is within one viewport.
+/* Scroll copies scrub the home stage and the hero.
+   Originals play only after a tap on Play with sound.
+   Nothing heavy is attached to an end figure until that tap.
    Smoothing matches the house film scrub: shown += (target - shown) * (1 - exp(-dt / tau)). */
 var TAU = 140;
 var live = null;
+var frameFn = null;
+
+function filmFor(slot) {
+  var kind = slot.getAttribute("data-film-slot");
+  if (kind === "hero") return window.__heroFilm;
+  if (slot.id === "end-piece") return window.__articleFilm;
+  return window.__filmChoice;
+}
+
+function soundButton(slot, pressed) {
+  var btn = slot.querySelector(".film-sound");
+  if (!btn) return;
+  btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+}
+
+function scrubButton(slot, playing) {
+  var btn = slot.querySelector(".film-toggle");
+  if (!btn) return;
+  btn.textContent = playing ? "Pause" : "Play";
+  btn.setAttribute("aria-pressed", playing ? "true" : "false");
+}
 
 function release(slot) {
   var video = slot.querySelector("video");
   if (video) {
     video.pause();
     video.removeAttribute("src");
+    video.removeAttribute("controls");
+    video.controls = false;
+    video.loop = false;
+    video.muted = true;
+    video.defaultMuted = true;
     video.load();
   }
-  slot.classList.remove("is-playing");
+  slot.classList.remove("is-playing", "is-sound");
   delete slot.dataset.scrubbing;
-  var btn = slot.querySelector(".film-toggle");
-  if (btn) { btn.textContent = "Play"; btn.setAttribute("aria-pressed", "false"); }
+  delete slot.dataset.sound;
+  scrubButton(slot, false);
+  soundButton(slot, false);
   if (live === slot) live = null;
 }
 
 function bindScrub(slot, video, frame) {
-  var target = 0;
   var shown = 0;
   var rootTop = 0;
   var span = 1;
@@ -43,10 +70,16 @@ function bindScrub(slot, video, frame) {
     document.addEventListener("scroll", function () { slot._target = progress(); }, { passive: true });
   }
   slot._target = progress();
-  target = slot._target;
-  video.addEventListener("loadeddata", function () { slot.classList.add("is-playing"); });
+  shown = slot._target;
+  if (video.dataset.scrubBound !== "1") {
+    video.dataset.scrubBound = "1";
+    video.addEventListener("loadeddata", function () {
+      if (slot.dataset.sound === "1") return;
+      slot.classList.add("is-playing");
+    });
+  }
   frame(function (now, dt) {
-    if (live !== slot) return false;
+    if (slot.dataset.sound === "1" || live !== slot) return false;
     var k = 1 - Math.exp(-dt / TAU);
     shown += ((slot._target || 0) - shown) * k;
     var dur = video.duration;
@@ -60,40 +93,108 @@ function bindScrub(slot, video, frame) {
   });
 }
 
-function arm(slot, frame) {
-  var film = slot.getAttribute("data-film-slot") === "hero" ? window.__heroFilm : (slot.id === "end-piece" ? window.__articleFilm : window.__filmChoice);
-  if (!film) return;
+function armScroll(slot, frame) {
+  var kind = slot.getAttribute("data-film-slot");
+  if (kind !== "scrub" && kind !== "hero") return;
+  if (slot.dataset.sound === "1") return;
+  var film = filmFor(slot);
+  if (!film || !film.scroll) return;
   if (live && live !== slot) release(live);
   var video = slot.querySelector("video");
   if (!video) return;
-  if (video.getAttribute("src") !== film.src) {
+  video.loop = false;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.setAttribute("playsinline", "");
+  video.removeAttribute("controls");
+  video.controls = false;
+  if (video.getAttribute("src") !== film.scroll) {
     video.preload = "auto";
-    video.src = film.src;
+    video.src = film.scroll;
     delete slot.dataset.scrubbing;
   }
   live = slot;
-  var loop = slot.getAttribute("data-film-slot") === "loop";
-  if (!loop && slot.dataset.scrubbing === "1") {
-    var btnSame = slot.querySelector(".film-toggle");
-    if (btnSame) { btnSame.textContent = "Pause"; btnSame.setAttribute("aria-pressed", "true"); }
+  if (slot.dataset.scrubbing === "1") {
+    scrubButton(slot, true);
     return;
   }
-  if (loop) {
-    video.loop = true;
-    var play = video.play();
-    if (play && play.then) play.then(function () { slot.classList.add("is-playing"); }).catch(function () {});
-  } else {
+  video.pause();
+  slot.dataset.scrubbing = "1";
+  bindScrub(slot, video, frame);
+  scrubButton(slot, true);
+}
+
+function restoreScroll(slot) {
+  var video = slot.querySelector("video");
+  delete slot.dataset.sound;
+  slot.classList.remove("is-sound", "is-playing");
+  soundButton(slot, false);
+  if (video) {
     video.pause();
-    slot.dataset.scrubbing = "1";
-    bindScrub(slot, video, frame);
+    video.removeAttribute("src");
+    video.removeAttribute("controls");
+    video.controls = false;
+    video.loop = false;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.load();
   }
-  var btn = slot.querySelector(".film-toggle");
-  if (btn) { btn.textContent = "Pause"; btn.setAttribute("aria-pressed", "true"); }
+  if (live === slot) live = null;
+  if (!frameFn) return;
+  armScroll(slot, frameFn);
+}
+
+function playOriginal(slot) {
+  if (!slot || slot.getAttribute("data-film-slot") === "hero") return;
+  var film = filmFor(slot);
+  if (!film || !film.src) return;
+  var video = slot.querySelector("video");
+  if (!video) return;
+  if (slot.dataset.sound === "1" && video.getAttribute("src") === film.src && !video.paused && !video.ended) return;
+  if (live && live !== slot) release(live);
+  slot.dataset.sound = "1";
+  delete slot.dataset.scrubbing;
+  video.loop = false;
+  video.preload = "auto";
+  video.playsInline = true;
+  video.setAttribute("playsinline", "");
+  if (film.poster) video.poster = film.poster;
+  if (video.getAttribute("src") !== film.src) video.src = film.src;
+  video.muted = false;
+  video.defaultMuted = false;
+  video.removeAttribute("muted");
+  video.controls = true;
+  video.setAttribute("controls", "");
+  live = slot;
+  slot.classList.add("is-playing", "is-sound");
+  soundButton(slot, true);
+  scrubButton(slot, false);
+  if (video.dataset.soundBound !== "1") {
+    video.dataset.soundBound = "1";
+    video.addEventListener("ended", function () {
+      if (slot.dataset.sound !== "1") return;
+      if (slot.getAttribute("data-film-slot") !== "scrub") return;
+      var root = document.documentElement;
+      if (root.classList.contains("is-still") || root.classList.contains("is-lite")) return;
+      restoreScroll(slot);
+    });
+  }
+  var started = video.play();
+  if (started && started.catch) {
+    started.catch(function () {
+      if (slot.dataset.sound !== "1") return;
+      slot.classList.remove("is-playing", "is-sound");
+      delete slot.dataset.sound;
+      soundButton(slot, false);
+    });
+  }
 }
 
 var io = null;
 
 export function mount(frame) {
+  frameFn = frame;
   var reduce = document.documentElement.classList.contains("is-still");
   var lite = document.documentElement.classList.contains("is-lite");
   var slots = [].slice.call(document.querySelectorAll("[data-film-slot]"));
@@ -125,13 +226,14 @@ export function mount(frame) {
           return;
         }
         if (reduce || lite) return;
+        if (slot.getAttribute("data-film-slot") === "loop") return;
         if (live && live !== slot) {
           var a = Math.abs(live.getBoundingClientRect().top);
           var b = Math.abs(slot.getBoundingClientRect().top);
           if (b < a) release(live);
           else return;
         }
-        arm(slot, frame);
+        armScroll(slot, frame);
       });
     }, { rootMargin: "100% 0px", threshold: 0.01 });
     slots.forEach(function (slot) { io.observe(slot); });
@@ -146,12 +248,22 @@ export function mount(frame) {
   else window.addEventListener("load", start);
 
   document.addEventListener("click", function (e) {
+    var sound = e.target.closest && e.target.closest(".film-sound");
+    if (sound) {
+      var soundSlot = sound.closest("[data-film-slot]");
+      if (soundSlot) playOriginal(soundSlot);
+      return;
+    }
     var btn = e.target.closest && e.target.closest(".film-toggle");
     if (!btn) return;
     var slot = btn.closest("[data-film-slot]");
     if (!slot) return;
-    if (slot.classList.contains("is-playing")) release(slot);
-    else arm(slot, frame);
+    if (slot.dataset.sound === "1") {
+      restoreScroll(slot);
+      return;
+    }
+    if (slot.classList.contains("is-playing") || slot.dataset.scrubbing === "1") release(slot);
+    else armScroll(slot, frame);
   });
 
   document.addEventListener("sfb-theme", function () {

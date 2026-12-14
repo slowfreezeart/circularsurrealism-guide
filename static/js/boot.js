@@ -79,20 +79,25 @@
     var link = onSite(p.href);
     return '<figcaption>' + esc(p.a) + (link ? ' · ' + link : '') + '</figcaption>';
   }
-  function filmVisual(f) {
+  function filmVisual(f, withSound) {
     if (!f) return "";
+    var button = withSound
+      ? '<button type="button" class="film-sound" aria-pressed="false">Play with sound</button>'
+      : "";
     return '<div class="film-visual" style="aspect-ratio:' + f.w + ' / ' + f.h + '">'
-      + '<img class="film-poster" alt="' + esc(f.title) + '" width="' + f.w + '" height="' + f.h + '" decoding="async" loading="lazy" src="' + f.poster + '">'
-      + '<video class="film-video" muted playsinline preload="none"></video></div>';
+      + '<img class="film-poster" alt="' + esc(f.title) + '" width="' + f.w + '" height="' + f.h + '" decoding="async" loading="lazy" src="' + esc(f.poster) + '">'
+      + '<video class="film-video" playsinline preload="none" aria-label="' + esc(f.title) + '"></video>'
+      + button + '</div>';
   }
   function filmStage(f) {
     if (!f) return "";
     var site = onSite(f.href);
     return filmVisual(f)
       + '<div class="film-copy"><p class="eyebrow">From the collection</p><h2 class="film-title">' + esc(f.title) + '</h2>'
-      + '<p class="film-links"><a class="film-link" href="' + f.src + '">Watch the mint</a>'
+      + '<p class="film-links"><a class="film-link" href="' + esc(f.mint) + '">Watch the mint</a>'
       + (site ? ' · ' + site : '') + '</p>'
-      + '<button type="button" class="film-toggle" aria-pressed="false">Play</button></div>';
+      + '<div class="film-actions"><button type="button" class="film-toggle" aria-pressed="false">Play</button>'
+      + '<button type="button" class="film-sound" aria-pressed="false">Play with sound</button></div></div>';
   }
   function thumbs(list) {
     var html = "";
@@ -245,7 +250,7 @@
     window.__chapterHTML = picture(chapter, { sizes: "(max-width: 820px) 100vw, 820px" }) + (chapter ? caption(chapter) : "");
     if (root.getAttribute("data-end") === "film" && endFilm) {
       var endSite = onSite(endFilm.href);
-      window.__endHTML = filmVisual(endFilm) + '<figcaption>' + esc(endFilm.title) + ' · <a href="' + endFilm.src + '">Watch the mint</a>'
+      window.__endHTML = filmVisual(endFilm, true) + '<figcaption>' + esc(endFilm.title) + ' · <a href="' + esc(endFilm.mint) + '">Watch the mint</a>'
         + (endSite ? ' · ' + endSite : '') + '</figcaption>';
       window.__articleFilm = endFilm;
     } else {

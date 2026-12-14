@@ -646,14 +646,17 @@ def build(extra_paths=(), out_dir=None):
 
     checker = ROOT / "scripts" / "check-piece-links.py"
     print("Piece link check:", flush=True)
-    rc = subprocess.run([sys.executable, str(checker)]).returncode
-    if rc != 0:
-        sys.exit(rc)
-    film_checker = ROOT / "scripts" / "check-film-story.py"
+    rc_links = subprocess.run([sys.executable, str(checker)]).returncode
+    film_checker = ROOT / "scripts" / "check-film-players.py"
+    print("Film player check:", flush=True)
+    rc_films = subprocess.run([sys.executable, str(film_checker)]).returncode
+    if rc_links != 0 or rc_films != 0:
+        sys.exit(rc_links or rc_films)
+    story_checker = ROOT / "scripts" / "check-film-story.py"
     print("Film story check:", flush=True)
-    rc = subprocess.run([sys.executable, str(film_checker), str(OUT)]).returncode
-    if rc != 0:
-        sys.exit(rc)
+    rc_story = subprocess.run([sys.executable, str(story_checker), str(OUT)]).returncode
+    if rc_story != 0:
+        sys.exit(rc_story)
 
 
 if __name__ == "__main__":
