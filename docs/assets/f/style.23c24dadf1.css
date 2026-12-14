@@ -107,7 +107,7 @@ html.is-lite .site-header { backdrop-filter: none; background: var(--bg); }
   .site-header.is-menu .themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .site-header.is-menu .themes button, .site-header.is-menu #search-open, .site-header.is-menu #sound-toggle { width: 100%; min-height: 44px; }
 }
-.themes button, .icon-btn, .film-toggle, .copy, .copy-link, .lb-close, .to-top {
+.themes button, .icon-btn, .film-toggle, .film-sound, .copy, .copy-link, .lb-close, .to-top {
   min-height: 44px; border: 1px solid var(--border); background: transparent; color: var(--fg);
   border-radius: var(--radius-sm); padding: 0 12px; cursor: pointer;
 }
@@ -207,8 +207,17 @@ html.is-still .opening, html.is-open .opening { visibility: hidden; }
 .film-stage { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr); gap: 28px; align-items: end; }
 .film-visual { position: relative; width: 100%; background: var(--bg); }
 .film-visual img, .film-visual video { width: 100%; height: 100%; object-fit: contain; display: block; }
-.film-visual video { position: absolute; inset: 0; opacity: 0; }
-.film-visual:has(video) { }
+.film-visual video { position: absolute; inset: 0; z-index: 1; opacity: 0; }
+.film-visual .film-sound {
+  position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background-image: var(--btn-fill); color: var(--accent-fg); border-color: transparent;
+  box-shadow: var(--shadow-border); padding: 0 18px; white-space: nowrap;
+}
+.is-playing .film-visual .film-sound, .is-sound .film-visual .film-sound { opacity: 0; visibility: hidden; pointer-events: none; }
+.film-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.film-actions .film-sound {
+  background-image: var(--btn-fill); color: var(--accent-fg); border-color: transparent; box-shadow: var(--shadow-border);
+}
 .is-playing .film-video, .hero-frame.is-playing .hero-video { opacity: 1; }
 .film-stage.is-playing .film-video { opacity: 1; }
 #end-piece.is-playing .film-video { opacity: 1; }

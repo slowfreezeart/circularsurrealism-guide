@@ -503,9 +503,12 @@ def build():
 
     checker = ROOT / "scripts" / "check-piece-links.py"
     print("Piece link check:", flush=True)
-    rc = subprocess.run([sys.executable, str(checker)]).returncode
-    if rc != 0:
-        sys.exit(rc)
+    rc_links = subprocess.run([sys.executable, str(checker)]).returncode
+    film_checker = ROOT / "scripts" / "check-film-players.py"
+    print("Film player check:", flush=True)
+    rc_films = subprocess.run([sys.executable, str(film_checker)]).returncode
+    if rc_links != 0 or rc_films != 0:
+        sys.exit(rc_links or rc_films)
 
 
 if __name__ == "__main__":
