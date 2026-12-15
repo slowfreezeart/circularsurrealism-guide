@@ -26,7 +26,29 @@
       "button": "Get The House template",
       "href": "https://slowfreezebuilds.gumroad.com/l/xoryby?offer_code=FOUNDING45",
       "image": "product-the-house.jpg",
-      "alt": "Cover of The House template listing nine atmospheres, deep zoom, static site and local fonts beside a phone showing a portfolio page."
+      "alt": "Cover of The House template: an armored figure with a pale flowing mane holds a staff under stone arches, with a gold light trail and a glowing sphere, and the words The House, Artist portfolio template."
+    },
+    {
+      "slug": "scroll-scrub",
+      "featured": false,
+      "name": "Scroll-Scrub Film Pack",
+      "short_name": "Scroll-Scrub",
+      "kicker": "Add-on",
+      "price": "$35",
+      "price_note": "$25 for The House owners using code HOUSEOWNER",
+      "summary": "A scroll-scrubbed all-intra film for The House: 192 of 192 keyframes, 70 ms scroll ease, one drop-in folder.",
+      "points": [
+        "Measured on the shipped demo with ffprobe: 1280x720, 24 fps, 8.000 seconds, 192 frames, and 192 of 192 are keyframes. H.264, yuv420p, one video stream and no audio track.",
+        "The film is 2.27 MB and its poster is 37 kB. One file, a ZIP, 2.2 MB.",
+        "Scroll progress eases with a 70 ms time constant, seeks under 12 ms are skipped, a second film crossfades across 7% of the scroll, and playback stops 50 ms before the end.",
+        "Running the pack's own encode script on that film again gives 192 frames and 192 keyframes.",
+        "With the pack installed into a clean copy of the template: tsc --noEmit passes, the build passes at 46 modules (the template alone is 42), and npm run verify and npm run verify:release report 0 violations.",
+        "The pack adds about 2.7 kB gzip of JavaScript and 1.0 kB gzip of CSS. In Chromium at 1440x900 and 390x844, /film loads with a video element and 0 console errors."
+      ],
+      "button": "Get the Scroll-Scrub Film Pack",
+      "href": "https://slowfreezebuilds.gumroad.com/l/yxgtb",
+      "image": "product-scroll-scrub.jpg",
+      "alt": "Cover of the Scroll-Scrub Film Pack: a figure in a pale fur collar and dark armor lifts a glowing sphere of gold rings, with orbital light trails and a stone colonnade, and the words Scroll Scrub Film Pack, Works with The House."
     }
   ]
 }

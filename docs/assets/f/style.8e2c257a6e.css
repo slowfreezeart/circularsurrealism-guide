@@ -382,12 +382,44 @@ html.js-motion .dock.in { opacity: 1; transform: none; transition: opacity 0.7s 
 .card.is-hot { will-change: transform; }
 @media (min-width: 720px) { .tier-pair { grid-template-columns: 1fr 1fr; } }
 .products .tier-grid { grid-template-columns: minmax(0, 1fr); }
-.products .tier.product { min-width: 0; }
-.product-media { aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-sm); min-width: 0; }
-.product-media img { width: 100%; height: auto; display: block; }
+.products .tier.product {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+.product-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  min-width: 0;
+}
+.product-media picture { display: block; width: 100%; height: 100%; }
+.product-media img { width: 100%; height: 100%; object-fit: cover; object-position: left center; display: block; }
+.product-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.product-copy .tier-btn { margin-top: auto; }
 .product-kicker { margin: 0; font: 12px/1.4 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--subtle); }
 .product-summary { margin: 0; color: var(--muted); }
 .products .tier-top, .products .tier-name, .products .tier-points, .products .tiers-h, .products .tiers-note { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 719px) {
+  .products .tier-grid { grid-template-columns: minmax(0, 1fr); }
+  .products .tier.product,
+  .products .tier.product.featured {
+    display: flex;
+    flex-direction: column;
+    grid-column: auto;
+    grid-template-columns: none;
+  }
+  .products .tier.product .product-media {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    grid-column: auto;
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
 @media (min-width: 720px) {
   .products .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .products .tier.product.featured {
@@ -395,11 +427,16 @@ html.js-motion .dock.in { opacity: 1; transform: none; transition: opacity 0.7s 
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 18px;
-    row-gap: 8px;
-    align-items: start;
+    align-items: stretch;
   }
-  .products .tier.product.featured .product-media { grid-column: 1; grid-row: 1 / -1; }
-  .products .tier.product.featured > :not(.product-media) { grid-column: 2; }
+  .products .tier.product.featured .product-media {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+  .products .tier.product:not(.featured) .product-media { width: 100%; }
 }
 @media (min-width: 1100px) {
   .products .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

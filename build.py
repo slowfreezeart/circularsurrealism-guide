@@ -213,10 +213,12 @@ def products_block():
         btn = "tier-btn primary" if p.get("featured") else "tier-btn"
         cards.append(
             f'<div class="{cls}"><div class="product-media">{media}</div>'
+            f'<div class="product-copy">'
             f'<p class="product-kicker">{e(p.get("kicker") or "")}</p>'
             f'<div class="tier-top"><h3 class="tier-name">{e(p["name"])}</h3></div>'
             f"{price}{summary}<ul class=\"tier-points\">{lis}</ul>"
-            f'<a class="{btn}" href="{e(p["href"])}" rel="noopener">{e(p["button"])}</a></div>'
+            f'<a class="{btn}" href="{e(p["href"])}" rel="noopener">{e(p["button"])}</a>'
+            f'</div></div>'
         )
     sid = section["id"]
     return (
