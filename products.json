@@ -49,6 +49,50 @@
       "href": "https://slowfreezebuilds.gumroad.com/l/yxgtb",
       "image": "product-scroll-scrub.jpg",
       "alt": "Cover of the Scroll-Scrub Film Pack: a figure in a pale fur collar and dark armor lifts a glowing sphere of gold rings, with orbital light trails and a stone colonnade, and the words Scroll Scrub Film Pack, Works with The House."
+    },
+    {
+      "slug": "stage-and-card-loops",
+      "featured": false,
+      "name": "The Stage and Card Loops",
+      "short_name": "Stage and Card Loops",
+      "kicker": "Add-on",
+      "price": "$19",
+      "price_note": "",
+      "summary": "A slideshow room and light looping cards for The House, with at most 6 video decoders at once so the page stays smooth.",
+      "points": [
+        "The pack ships three sample loops, all H.264, silent, 24 fps and 5.000 seconds each, at 540x720, 540x540 and 540x540, 81 to 105 kB per loop.",
+        "At most 6 card-loop decoders run at once, and extra requests wait in arrival order.",
+        "The still stays on screen until a video frame is ready, so a slow connection never shows a blank card.",
+        "For visitors who ask for reduced motion, the stills show and no video is mounted or autoplayed.",
+        "With the pack installed into a clean copy of the template: tsc --noEmit passes, the build passes at 49 modules (the template alone is 42), and npm run verify and npm run verify:release report 0 violations.",
+        "The pack adds about 2.9 kB gzip of JavaScript and 1.0 kB gzip of CSS. In Chromium at 1440x900 and 390x844, the home page and /stage load with 0 console errors and 0 failed requests."
+      ],
+      "button": "Get The Stage and Card Loops",
+      "href": "https://slowfreezebuilds.gumroad.com/l/dzzxoj",
+      "image": "product-stage-and-card-loops.jpg",
+      "alt": "Cover of The Stage and Card Loops: a pale armored figure reaches up to a huge golden circular stage of rings and light, with streaks radiating across a dark sky, and the words Stage and Card Loops, Looping videos on your work cards."
+    },
+    {
+      "slug": "prints-and-editions",
+      "featured": false,
+      "name": "Prints and Editions",
+      "short_name": "Prints and Editions",
+      "kicker": "Add-on",
+      "price": "$19",
+      "price_note": "",
+      "summary": "A prints room for The House: numbered edition bars, frame prices and collections, all from one typed data file.",
+      "points": [
+        "4 routes: /prints, /prints/all with a collection filter, /prints/collections/:slug, and /prints/:slug for one sheet.",
+        "Each sheet has a matted preview, a Look control that opens the template's deep zoom, a size and price list, an edition bar, a frame price table, other formats, and an Order this print link to your own print shop.",
+        "The edition bar reads four numbers per size: remaining, tracked, total and perCustomer. You edit them by hand in data/prints.ts when a sheet sells. There is zero backend, and the pages never write the numbers back.",
+        "The sample data has 9 prints in 3 collections and 4 frame options.",
+        "With the pack installed into a clean copy of the template: tsc --noEmit passes, the build passes at 55 modules (the template alone is 42), and npm run verify and npm run verify:release report 0 violations.",
+        "The pack adds about 4.6 kB gzip of JavaScript and 1.9 kB gzip of CSS, and has no public folder, so it adds no image weight. In Chromium at 1440x900 and 390x844, the prints pages load with 0 console errors and 0 failed requests."
+      ],
+      "button": "Get Prints and Editions",
+      "href": "https://slowfreezebuilds.gumroad.com/l/ftoeg",
+      "image": "product-prints-and-editions.jpg",
+      "alt": "Cover of Prints and Editions: a figure in pale fur and gold armor holds a glowing faceted sphere, with a trail of light orbs to the right, and the words Prints and Editions, A prints room with edition bars."
     }
   ]
 }
