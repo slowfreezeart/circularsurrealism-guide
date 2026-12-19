@@ -137,6 +137,28 @@
       "href": "https://slowfreezebuilds.gumroad.com/l/nwxyg",
       "image": "product-circle-of-collectors.jpg",
       "alt": "Cover of Circle of Collectors: \"Circle of Collectors. A thank you room for your collectors\" beside a glowing figure reaching toward orbs."
+    },
+    {
+      "slug": "you-hold",
+      "featured": false,
+      "name": "You Hold",
+      "short_name": "You Hold",
+      "kicker": "Add-on",
+      "price": "$39",
+      "price_note": "",
+      "summary": "A visitor pastes a wallet or ENS name and sees which of your pieces it holds.",
+      "points": [
+        "The room is /you-hold, with three states: the pieces held, an empty state when the address holds nothing, and an error state when the lookup fails.",
+        "Base, Tezos and Solana lookups: Base uses an ownerOf call, Tezos uses the public tzkt balances API, and Solana checks the mint. An ENS name is resolved on Ethereum first.",
+        "Each call has a 4000 ms timeout by default, answers are cached for 60 seconds, and a chain you have not configured is never called. No API key is required.",
+        "Sample mode is the default and needs no network. Live lookups need one small function on your host, and adapters for Vercel and Netlify are included.",
+        "15 of 15 Node tests pass. They mock every response and call no network.",
+        "With the pack installed into a clean copy of the template: tsc --noEmit passes, the build passes at 46 modules (the template alone is 42), and npm run verify and npm run verify:release report 0 violations. The pack adds about 1.2 kB gzip of JavaScript and 0.6 kB gzip of CSS. In Chromium at 1440x900 and 390x844, /you-hold loads with 0 console errors and 0 failed requests."
+      ],
+      "button": "Get You Hold",
+      "href": "https://slowfreezebuilds.gumroad.com/l/menlpe",
+      "image": "product-you-hold.jpg",
+      "alt": "Cover of You Hold: \"You Hold. See which pieces a wallet holds\" beside a glowing armored figure raising a hand toward a golden sun-like orb."
     }
   ]
 }
