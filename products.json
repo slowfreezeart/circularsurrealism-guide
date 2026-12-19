@@ -93,6 +93,28 @@
       "href": "https://slowfreezebuilds.gumroad.com/l/ftoeg",
       "image": "product-prints-and-editions.jpg",
       "alt": "Cover of Prints and Editions: a figure in pale fur and gold armor holds a glowing faceted sphere, with a trail of light orbs to the right, and the words Prints and Editions, A prints room with edition bars."
+    },
+    {
+      "slug": "the-wall",
+      "featured": false,
+      "name": "The Wall",
+      "short_name": "The Wall",
+      "kicker": "Add-on",
+      "price": "$25",
+      "price_note": "",
+      "summary": "Every picture in one zoomable, pannable mosaic field drawn on a single canvas.",
+      "points": [
+        "The page is /wall. Pinch or scroll to zoom, drag to pan, and tap a frame to open the work.",
+        "128 px tiles on a 32 by 32 field, 524 frames in the oval, at most 6 tiles loading at once. A shorter list uses a smaller field so frames stay large enough to see.",
+        "The local tile tool scripts/build-wall-tiles.mjs uses sharp, reads png, jpg, webp, gif, tif, svg and avif from a local folder, and writes public/wall/tiles/<slug>.webp plus public/wall/mosaic.json. It only reads and writes local files.",
+        "Keyboard control: plus and minus zoom, arrow keys move between frames, Enter opens a frame, and Home or 0 fits the field again.",
+        "With the pack installed into a clean copy of the template: tsc --noEmit passes, the build passes at 48 modules (the template alone is 42), and npm run verify and npm run verify:release report 0 violations.",
+        "The pack adds about 3.2 kB gzip of JavaScript and 0.6 kB gzip of CSS. In Chromium at 1440x900 and 390x844, /wall loads with one canvas and 0 console errors. Built for artists with 40 or more pieces."
+      ],
+      "button": "Get The Wall",
+      "href": "https://slowfreezebuilds.gumroad.com/l/evhmk",
+      "image": "product-the-wall.jpg",
+      "alt": "Cover of The Wall: \"The Wall. Every picture in one zoomable mosaic\" beside a glowing knight."
     }
   ]
 }
