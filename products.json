@@ -115,6 +115,28 @@
       "href": "https://slowfreezebuilds.gumroad.com/l/evhmk",
       "image": "product-the-wall.jpg",
       "alt": "Cover of The Wall: \"The Wall. Every picture in one zoomable mosaic\" beside a glowing knight."
+    },
+    {
+      "slug": "circle-of-collectors",
+      "featured": false,
+      "name": "Circle of Collectors",
+      "short_name": "Circle of Collectors",
+      "kicker": "Add-on",
+      "price": "$29",
+      "price_note": "",
+      "summary": "A thank-you room with orbit rings, a first circle and a name lookup, driven by your own CSV.",
+      "points": [
+        "The room at /collectors draws orbit rings, a first circle of the three earliest collectors, and rows you can rank three ways: most pieces held, earliest collected, and most given.",
+        "A name lookup tells a visitor their place for the ranking that is open. Each collector opens in a drawer with a portrait mark, a note, and links into /works/<slug>.",
+        "The data lives in one CSV with six columns: id, name, since, given, note and works. The importer scripts/import-collectors.mjs turns the CSV into the typed list the pages read, and on the shipped 24 row sample CSV it writes a collectors.ts byte for byte identical to the one in the pack.",
+        "The drawer traps focus and returns it on close, Escape or a click on the shade closes it, and the rings stay still when the visitor asks for reduced motion. There is no backend, no wallet connection, and no outside request.",
+        "With the pack installed into a clean copy of the template: tsc --noEmit passes, the build passes at 53 modules (the template alone is 42), and npm run verify and npm run verify:release report 0 violations.",
+        "The pack adds about 5.3 kB gzip of JavaScript and 1.6 kB gzip of CSS. In Chromium at 1440x900 and 390x844, /collectors loads with 0 console errors and 0 failed requests."
+      ],
+      "button": "Get Circle of Collectors",
+      "href": "https://slowfreezebuilds.gumroad.com/l/nwxyg",
+      "image": "product-circle-of-collectors.jpg",
+      "alt": "Cover of Circle of Collectors: \"Circle of Collectors. A thank you room for your collectors\" beside a glowing figure reaching toward orbs."
     }
   ]
 }
