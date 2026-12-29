@@ -247,7 +247,10 @@ html.is-still .opening, html.is-open .opening { visibility: hidden; }
 .film-link { display: inline-flex; min-height: 44px; align-items: center; padding: 0 14px; border-radius: var(--radius-sm); }
 .cards { list-style: none; padding: 0; margin: 8px 0 48px; display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 720px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.card { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: color-mix(in oklab, var(--bg-elevated) 88%, transparent); content-visibility: auto; contain-intrinsic-size: auto none auto 520px; transform-style: preserve-3d; }
+.card { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: color-mix(in oklab, var(--bg-elevated) 88%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .card { transform-style: preserve-3d; }
+}
 .card > a { display: block; color: inherit; text-decoration: none; }
 .card-media { overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; }
 .card-media img { width: 100%; height: auto; display: block; }
@@ -374,9 +377,12 @@ pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; overflow-
 html.js-motion .dock { opacity: 0; transform: translateY(18px); }
 html.js-motion .film-moment.dock { opacity: 1; transform: none; }
 html.js-motion .dock.in { opacity: 1; transform: none; transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+html.js-card-docks .card.dock { opacity: 0; transform: translateY(18px); }
+html.js-card-docks .card.dock.in { opacity: 1; transform: none; transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
 @supports (animation-timeline: view()) {
-  html.css-docks .dock { opacity: 1; transform: none; animation: dock-in linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  html.css-docks .dock:not(.card) { opacity: 1; transform: none; animation: dock-in linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
   html.css-docks .film-moment.dock { animation: none; transform: none; }
+  html.css-docks .card.dock { animation: none; }
 }
 @keyframes dock-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 .card.is-hot { will-change: transform; }
@@ -432,7 +438,7 @@ html.js-motion .dock.in { opacity: 1; transform: none; transition: opacity 0.7s 
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .dock { opacity: 1 !important; transform: none !important; }
+  .dock, .card.dock { opacity: 1 !important; transform: none !important; }
 }
 @media print {
   .site-header, .opening, .atmosphere-field, .to-top, .tier-float, .film-moment, .toc, .copy, .copy-link, video { display: none !important; }

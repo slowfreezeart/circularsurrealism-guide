@@ -51,6 +51,24 @@ export function mount(flags) {
     }
   }
 
+  /* Article cards stay on a one-way reveal. A view() timeline plus
+     content-visibility can snap iOS Safari cards back to invisible
+     while the first row is still on screen. */
+  if (!reduce && document.documentElement.classList.contains("css-docks")) {
+    var cards = document.querySelectorAll(".card.dock");
+    if (cards.length && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("js-card-docks");
+      var cardIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("in");
+          cardIo.unobserve(e.target);
+        });
+      }, { threshold: 0.16 });
+      cards.forEach(function (el) { cardIo.observe(el); });
+    }
+  }
+
   /* Hero parallax. Translate only, inside a 12px gutter, so the piece is not cropped. */
   var shift = document.getElementById("hero-shift");
   var frame = document.getElementById("hero-frame");
