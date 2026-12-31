@@ -497,6 +497,8 @@ def build(extra_paths=(), out_dir=None):
         if f.name in {"style.css", "site.js"} or f.is_dir():
             continue
         shutil.copy2(f, OUT / f.name)
+    if (STATIC / "catalog-prints").is_dir():
+        shutil.copytree(STATIC / "catalog-prints", OUT / "catalog-prints")
     (OUT / "CNAME").write_text(HUB.split("//", 1)[1] + "\n")
     (OUT / ".nojekyll").write_text("")
     hub_assets.begin(OUT)
